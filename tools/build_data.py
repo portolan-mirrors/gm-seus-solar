@@ -279,8 +279,10 @@ def build_one(con, src: Path, cid: str, info: dict, out: Path, threads: int) -> 
                 "FROM (SELECT DISTINCT ON (fid) * FROM raw ORDER BY fid)")
     # The source area, in the published CRS (equal-area), before reprojecting:
     # the README's totArea is measured there.
-    src_area = con.execute(f"SELECT sum(ST_Area({g})) FROM raw").fetchone()[0]
-    invalid = con.execute(f"SELECT count(*) FILTER (WHERE NOT ST_IsValid({g})) FROM raw").fetchone()[0]
+    # One row per fid, like `layer`.
+    src_area, invalid = con.execute(
+        f"SELECT sum(ST_Area({g})), count(*) FILTER (WHERE NOT ST_IsValid({g})) "
+        "FROM (SELECT DISTINCT ON (fid) * FROM raw)").fetchone()
     con.execute("DROP TABLE raw")
     cols = con.execute("DESCRIBE layer").fetchall()
     names = [r[0] for r in cols]

@@ -198,6 +198,24 @@ try:
         again = sync.compare(kept, new_rec)
         if again["record"] or again["file"]:
             fail(f"a version already found identical compares as new: {again}")
+        # Forcing a rebuild of that seen version lists its ZIP afresh: the
+        # recorded members belong to the recorded record only.
+        renamed = {c: {**m, "name": m["name"].replace("v2_", "v3_"), "crc": 9}
+                   for c, m in MEMBERS.items()}
+        sync.list_members = lambda rec: renamed
+        seen_cands: list = []
+
+        def capture(work, candidate, **kw):
+            seen_cands.append(candidate)
+            return report(None)
+        sync.build_data.run = capture
+        args.force = True
+        with quiet:
+            sync.sync_once(args)
+        args.force = False
+        sync.list_members = lambda rec: MEMBERS
+        if not seen_cands or seen_cands[0]["members"] != renamed:
+            fail("a forced rebuild of a seen version reused the recorded record's members")
         # A new ZIP without the two GeoPackages stops for a person.
         tree(tmp)
         fake_run("arrays")

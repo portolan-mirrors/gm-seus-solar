@@ -232,8 +232,10 @@ def sync_once(args) -> int:
         return 0
     # A new ZIP: check that it still holds one arrays and one panel-rows
     # GeoPackage (one Range request) before any rebuild is started.
-    members = (list_members(new) if (diff["record"] or diff["file"])
-               else old["members"])
+    # The recorded members belong to the recorded record and ZIP only; a
+    # version seen before (latest_seen) and forced again is listed afresh.
+    same_zip = new["record_id"] == old["record_id"] and new["zip"]["md5"] == old["zip"]["md5"]
+    members = old["members"] if same_zip else list_members(new)
     if members is None:
         print(f"{gmseus.ZIP_KEY} of record {new['record_id']} does not hold exactly one "
               "GeoPackage per layer pattern in tools/gmseus.py LAYERS. A new layout needs a "

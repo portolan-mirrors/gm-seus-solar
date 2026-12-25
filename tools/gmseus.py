@@ -38,8 +38,7 @@ def citation_dataset(up: dict) -> str:
     version mirrored (creators as the record lists them)."""
     year = str(up["published"])[:4]
     return (f"Stid, J., Kendall, A., Rapp, J., James Bingaman, Anctil, A., & Hyndman, D. "
-            f"({year}). GM-SEUS 2025: A harmonized dataset of ground-mounted solar energy in "
-            f"the US with enhanced metadata [Dataset]. Zenodo. "
+            f"({year}). {up['title']} (Version {up['version']}) [Dataset]. Zenodo. "
             f"https://doi.org/{up['doi']}")
 
 

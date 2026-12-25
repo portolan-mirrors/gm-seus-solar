@@ -31,13 +31,6 @@ on:
         type: boolean
         default: false
 
-# One writer at a time: a sync never overlaps a metadata publish. A dry run
-# writes nothing, so it waits in its own group and can never cancel a queued
-# publish.
-concurrency:
-  group: ${{ inputs.dry_run && 'sync-dry-run' || 'publish' }}
-  cancel-in-progress: false
-
 permissions:
   contents: read
 
@@ -88,6 +81,13 @@ jobs:
   rebuild:
     needs: probe
     if: needs.probe.outputs.changed == 'probe'
+    # One writer at a time: a rebuild never overlaps a metadata publish. Only
+    # this job writes to the bucket, so the weekly probe (which almost always
+    # ends with nothing to do) stays out of the group and can never displace
+    # a queued Publish run.
+    concurrency:
+      group: publish
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 300
     permissions:

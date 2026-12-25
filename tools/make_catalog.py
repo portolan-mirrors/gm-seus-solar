@@ -468,8 +468,24 @@ def what_section(cid: str, rep: dict, up: dict) -> str:
             f"- Outline source (`pnlSource`): {dist_line(r, 'pnlSource')}.\n"
             f"- Mount technology (`rowMount`): {dist_line(r, 'rowMount')}.\n"
             f"- Array source (`Source`): {dist_line(r, 'Source')}.\n"
-            f"- Every row has `version` {dist_line(r, 'version', 1)}: the {up['version']} "
-            "archive still ships the v2.0 panel-rows file.\n")
+            f"- `version` (the GM-SEUS version that derived each row): "
+            f"{dist_line(r, 'version', 4)}. {lag_note(up)}\n")
+
+
+def member_version(name: str) -> str:
+    """`..._2025_v2_0.gpkg` -> `v2_0` (the version token in a member name)."""
+    return Path(name).stem.rsplit("_", 2)[-2] + "_" + Path(name).stem.rsplit("_", 1)[-1]
+
+
+def lag_note(up: dict) -> str:
+    """A sentence when the archive pairs arrays and panel-rows of different
+    versions (v2.1 ships the v2.0 panel-rows), else nothing."""
+    a = member_version(up["members"]["arrays"]["name"])
+    p = member_version(up["members"]["panels"]["name"])
+    if a == p:
+        return ""
+    return (f"The {up['version']} archive pairs the `{a}` arrays file with the `{p}` "
+            "panel-rows file.")
 
 
 def quickstart(cid: str, data: str) -> str:
@@ -562,6 +578,33 @@ def fill_table(r: dict) -> str:
             + "\n".join(rows) + "\n")
 
 
+STORAGE_NUMERIC = ("storMW", "storMWh", "storInstYr")
+
+
+def storage_empty(r: dict) -> bool:
+    """True when every row holds -9999 in all three numeric storage columns."""
+    return all(r["missing"][c]["code"] + r["missing"][c]["null"] == r["rows"]
+               for c in STORAGE_NUMERIC)
+
+
+def storage_trap(r: dict, data: str) -> str:
+    sy = r["storage_yes_with_mw"]
+    tech = dict(map(tuple, r["distributions"]["storTech"]))
+    other = [f"`{v}`" for v, _n in r["distributions"]["storTech"] if v not in (None, "Unknown")]
+    tech_text = (f"`storTech` is `Unknown` in {tech.get('Unknown', 0):,} rows"
+                 + (f"; the others spell the technologies several ways ({', '.join(other)})."
+                    if other else "."))
+    if storage_empty(r):
+        return (f"- `storage` is `Yes` for {sy[0]:,} arrays, but `storMW`, `storMWh` and "
+                f"`storInstYr` are -9999 in every row (measured). {tech_text}\n"
+                "<!-- claim-check: SELECT 1 FROM read_parquet('" + data + "') WHERE storMW <> "
+                "-9999 OR storMWh <> -9999 OR storInstYr <> -9999 LIMIT 1 -->")
+    filled = ", ".join(f"`{c}` in {r['rows'] - r['missing'][c]['code'] - r['missing'][c]['null']:,}"
+                       for c in STORAGE_NUMERIC)
+    return (f"- `storage` is `Yes` for {sy[0]:,} arrays; rows with a storage value "
+            f"(measured): {filled}. {tech_text}")
+
+
 def agents_md(cid: str, coll: dict, rep: dict, up: dict) -> str:
     r = rep["collections"][cid]
     data = f"{PUBLIC}/{cid}/{cid}.parquet"
@@ -572,7 +615,6 @@ def agents_md(cid: str, coll: dict, rep: dict, up: dict) -> str:
              "(the build checks that it is unique). The [catalog guide](../AGENTS.md) has the "
              "shared recipes and the traps that apply to both layers.", ""]
     if cid == "arrays":
-        sy = r["storage_yes_with_mw"]
         parts += ["## Recipe", "",
                   "Capacity installed per year, reported or estimated (`capMWDC`), for the "
                   "arrays with high geometry confidence:", "",
@@ -588,15 +630,7 @@ LIMIT 10;
                   "- `capMWDC`, `capMWAC`, `instYr`, `tilt` mix reported and estimated values; "
                   "the `...Est` columns hold the estimate alone. Compare the two to tell them "
                   "apart.",
-                  f"- `storage` is `Yes` for {sy[0]:,} arrays, but `storMW`, `storMWh` and "
-                  f"`storInstYr` hold a value in {sy[1]:,} of them (measured): every row is "
-                  "-9999. `storTech` is `Unknown` in "
-                  f"{dict(map(tuple, r['distributions']['storTech'])).get('Unknown', 0):,} rows; "
-                  "the rest spell the same technology several ways ("
-                  + ", ".join(f"`{v}`" for v, _n in r["distributions"]["storTech"]
-                              if v not in (None, "Unknown")) + ").",
-                  "<!-- claim-check: SELECT 1 FROM read_parquet('" + data + "') WHERE storMW <> "
-                  "-9999 OR storMWh <> -9999 OR storInstYr <> -9999 LIMIT 1 -->",
+                  storage_trap(r, data),
                   "- `totArea` is in m², measured in the published equal-area CRS (EPSG:6350). "
                   "To measure the geometry yourself, use `ST_Area_Spheroid(geometry)` with "
                   "`SET geometry_always_xy = true`; the totals agree to well under 0.01%.",
@@ -625,9 +659,8 @@ LIMIT 10;
                   "## Traps", "",
                   f"- `arrayID` is a float here (whole numbers) and null in {r['null_array_id']:,} "
                   f"rows. {r['orphan_rows']:,} rows carry one of {r['orphan_array_ids']:,} "
-                  f"`arrayID` values that are not in the {up['version']} arrays layer: the "
-                  f"archive ships the v2.0 panel-rows with the {up['version']} arrays, whose "
-                  "boundaries were reprocessed.",
+                  f"`arrayID` values that are not in the {up['version']} arrays layer. "
+                  + lag_note(up),
                   f"- `rowAzimuth` runs from {fmt(r['numeric']['rowAzimuth']['min'])} to "
                   f"{fmt(r['numeric']['rowAzimuth']['max'])}; {r['totals']['azimuth_360_plus']:,} "
                   "rows are 360 or more. Use `rowAzimuth % 360` for a compass bearing.",
@@ -705,6 +738,12 @@ def root(colls: list[dict], rep: dict, up: dict) -> None:
                     f"{c['table:row_count']:,} | "
                     f"[README]({c['id']}/README.md) · [agent guide]({c['id']}/AGENTS.md) |")
     arrays_pq = f"{PUBLIC}/arrays/arrays.parquet"
+    lag = lag_note(up)
+    lag = f"{lag} " if lag else ""
+    storage_gap = ("- **Battery storage values.** The README lists `storMW`, `storMWh` and "
+                   "`storInstYr`\n  \"from LBNL USS\", but every row holds -9999 in "
+                   f"{ver} (the [arrays agent guide](arrays/AGENTS.md) has the check).\n"
+                   if storage_empty(a) else "")
     readme = f"""# {ROOT_TITLE}
 
 {nav_line(url)}
@@ -717,11 +756,12 @@ def root(colls: list[dict], rep: dict, up: dict) -> None:
 |---|---|---|---|
 {chr(10).join(rows)}
 
-The archive also holds intermediate layers (NAIP-only arrays and panel-rows, panel-rows
-without quality control, rooftop arrays) and training tables, and the record has a separate
-`LabeledImages.zip` of image chips for deep learning. This mirror leaves them out: the two
-final layers are the dataset's map layers, and the README describes the others as inputs or
-exclusion aids.
+The archive also holds the NAIP-only arrays and panel-rows, the panel-rows without quality
+control, the rooftop arrays and two random-forest tables, and the record has a separate
+`LabeledImages.zip` of image chips for deep learning. This mirror carries the two layers the
+README calls the "Final array dataset" and the "Final panel-row dataset". It leaves out the
+rest: the README calls the rooftop layer "intended as an exclusionary resource", and says the
+training tables and labeled images "have not been updated beyond v1.0".
 
 ## Array area by state
 
@@ -747,12 +787,9 @@ In all, {a['totals']['totArea_m2'] / 1e6:,.0f} km² over {len(a['by_state'])} va
 
 ## Known gaps
 
-- **Battery storage values.** The {ver} README adds `storMW`, `storMWh` and `storInstYr`
-  "from LBNL USS", but every row holds -9999 in this version, and `storTech` is `Unknown`
-  for most arrays (the [arrays agent guide](arrays/AGENTS.md) has the counts and the check).
-- **Panel-rows lag the arrays.** The {ver} archive ships the v2.0 panel-rows with the {ver}
-  arrays. {p['orphan_rows']:,} panel-rows name one of {p['orphan_array_ids']:,} `arrayID`
-  values that are not in the arrays layer, and {p['null_array_id']:,} have none.
+{storage_gap}- **Panel-rows and arrays.** {lag}{p['orphan_rows']:,} panel-rows name one of
+  {p['orphan_array_ids']:,} `arrayID` values that are not in the arrays layer, and
+  {p['null_array_id']:,} have none.
 - **Undocumented or mislabelled panel columns.** The panel-row `Source` holds array-source
   names; the outline source the README describes is in `pnlSource`, which the README does not
   list. `rowAzimuth` runs to 540 degrees.
