@@ -10,7 +10,7 @@ This version has **3,429,157 panel-rows** (`table:row_count`) in 12,734 values o
 
 - Outline source (`pnlSource`): `GMSEUS_NAIP_v2_0` (1,918,219); `OSM` (1,175,115); `CCVPV` (200,008); `GMSEUS_NAIP_v1_0` (112,669); `GMSEUSdigArraysPanels_v2_0` (23,146).
 - Mount technology (`rowMount`): `single_axis` (1,828,314); `fixed_axis` (1,416,206); `dual_axis` (184,637).
-- Array source (`Source`): `USPVDB` (1,249,430); `OSM` (1,236,054); `GMSEUSgeoref_v2_0` (516,388); `CCVPV` (200,008); `CECSFC` (107,149); `TZSAM` (51,515); `GRW` (25,067); `GMSEUSdigArraysPanels_v2_0` (23,149).
+- Array source (`Source`): `USPVDB` (1,249,430); `OSM` (1,236,054); `GMSEUSgeoref_v2_0` (516,388); `CCVPV` (200,008); `CECSFC` (107,149); `TZSAM` (51,515); `GRW` (25,067); `GMSEUSdigArraysPanels_v2_0` (23,149); and 3 more values (20,397 rows).
 - `version` (the GM-SEUS version that derived each row): `v2_0` (3,429,157). The v2.1 archive pairs the `v2_1` arrays file with the `v2_0` panel-rows file.
 
 ## Quickstart
@@ -50,11 +50,11 @@ ORDER BY panel_rows DESC;
 | `panelID` | int64 | README: "unique numeric ID of the panel-row in GM-SEUS, unitless" |
 | `Source` | string | README: "panel-row boundary source from OSM, CCVPV, or GM-SEUS, unitless". Measured: the values are array-source names (`USPVDB`, `OSM`, `GMSEUSgeoref_v2_0`, `CCVPV`, `CECSFC`, `TZSAM`, ...); the panel-row source the README describes is in `pnlSource`. |
 | `pnlSource` | string | Not in the README. Measured: the source of the panel-row outline (`GMSEUS_NAIP_v2_0` and `GMSEUS_NAIP_v1_0`: delineated by GM-SEUS from NAIP imagery; `OSM`; `CCVPV`; `GMSEUSdigArraysPanels_v2_0`: hand-digitized for v2.0), which is what the README's description of `Source` says. |
-| `arrayID` | float64 | README: "unique numeric ID of each solar array in GM-SEUS that the panel-row is associated with, unitless. A float in the GeoPackage (whole numbers); null in some rows, and some ids are not in the arrays layer (see the agent guide)." |
+| `arrayID` | float64 | README: "unique numeric ID of each solar array in GM-SEUS that the panel-row is associated with, unitless". Measured: a float in the GeoPackage (whole numbers); null in some rows, and some ids are not in the arrays layer (see the agent guide). |
 | `rowArea` | float64 | README: "top-down or apparent panel-row area directly from the output of image classification, m²" |
 | `rowWidth` | float64 | README: "length of the short edge of the panel-row, meters" |
 | `rowLength` | float64 | README: "length of the long edge of the panel-row, meters" |
-| `rowAzimuth` | float64 | README: "azimuth of the panel-row, with 0 at North, degrees. Measured: values run from 90 to 540 and about a third are 360 or more; subtract 360 for a compass bearing (see the agent guide)." |
+| `rowAzimuth` | float64 | README: "azimuth of the panel-row, with 0 at North, degrees". Measured: values run from 90 to 540 and about a third are 360 or more; subtract 360 for a compass bearing (see the agent guide). |
 | `rowMount` | string | README: "mount technology (fixed-axis, single-axis, or dual-axis) of the panel-row, unitless" |
 | `rowSpace` | float64 | README: "the inter-row spacing between the panel-row and the nearest panel-row in the azimuthal direction (fixed- and single-axis) or any direction (dual-axis), meters" -9999 marks a missing value (43,508 rows). |
 | `version` | string | README: "GM-SEUS version in which the panel-row geometry and attributes are derived. Each subsequent version will re-derive new geometries and the best delineation from each version will be selected, unitless" |

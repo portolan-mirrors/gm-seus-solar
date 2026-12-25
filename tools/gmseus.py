@@ -166,9 +166,10 @@ ARRAY_COLUMNS = {
 }
 PANEL_COLUMNS = {
     "panelID": "unique numeric ID of the panel-row in GM-SEUS, unitless",
-    "arrayID": ("unique numeric ID of each solar array in GM-SEUS that the panel-row is "
-                "associated with, unitless. A float in the GeoPackage (whole numbers); null "
-                "in some rows, and some ids are not in the arrays layer (see the agent guide)."),
+    "arrayID": ("README: \"unique numeric ID of each solar array in GM-SEUS that the panel-row "
+                "is associated with, unitless\". Measured: a float in the GeoPackage (whole "
+                "numbers); null in some rows, and some ids are not in the arrays layer (see "
+                "the agent guide)."),
     "Source": ("README: \"panel-row boundary source from OSM, CCVPV, or GM-SEUS, "
                "unitless\". Measured: the values are array-source names (`USPVDB`, `OSM`, "
                "`GMSEUSgeoref_v2_0`, `CCVPV`, `CECSFC`, `TZSAM`, ...); the panel-row source "
@@ -181,7 +182,7 @@ PANEL_COLUMNS = {
                 "classification, m²"),
     "rowWidth": "length of the short edge of the panel-row, meters",
     "rowLength": "length of the long edge of the panel-row, meters",
-    "rowAzimuth": ("azimuth of the panel-row, with 0 at North, degrees. Measured: values run "
+    "rowAzimuth": ("README: \"azimuth of the panel-row, with 0 at North, degrees\". Measured: values run "
                    "from 90 to 540 and about a third are 360 or more; subtract 360 for a "
                    "compass bearing (see the agent guide)."),
     "rowMount": ("mount technology (fixed-axis, single-axis, or dual-axis) of the panel-row, "

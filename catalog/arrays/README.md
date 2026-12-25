@@ -32,7 +32,7 @@ LIMIT 10;
 
 ## Boundary sources
 
-Where each array outline came from, counted at build time. The v2.1 README: the `Source` attribution records "the original spatial source and the georeferencing or digitization method for arrays derived from v1.0 point data"; it does not define each compound code.
+The dataset each array is attributed to, counted at build time. 5,594 arrays have `newBound = 1`: their outline is GM-SEUS's own buffer-dissolve-erode of panel-rows, whatever the `Source`. The v2.1 README: the `Source` attribution records "the original spatial source and the georeferencing or digitization method for arrays derived from v1.0 point data"; it does not define each compound code.
 
 | `Source` | Arrays | Source dataset (README) |
 |---|---|---|

@@ -57,16 +57,16 @@ In all, 3,686 km² over 49 values of
 - **What it is for.** The request that started this mirror
   ([portolan-data#206](https://github.com/portolan-sdi/portolan-data/issues/206)): measure the land area of solar, and join arrays to land
   cover and grid data. `totArea`, `capMWDC` and the outlines support that directly.
-- **Accuracy, as the authors state it (v2.1 README).** The installation-year method has an
-  "MAE: 1.84 years". Restricted "to arrays verifiable through high-resolution satellite and
-  aerial imagery (hand-delineated spatial data sources and/or containing panel-row
-  information ~ low commission error), the dataset contains 15,835 arrays, representing 179
-  GW<sub>DC</sub> and 3,032 km<sup>2</sup>": the remaining arrays carry more risk of being
-  wrong. `sourceConf` rates each geometry `high`, `medium` or `low`; filter on it when false
-  positives matter.
-- **Not for.** Rooftop or residential solar (not in these layers), reported capacity where
-  `capMWDC` equals the estimate `capMWDCest` (it was filled in), or battery storage sizes (see
-  below).
+- **Accuracy, as the authors state it.** The v2.0 README gives the installation-year method,
+  "extending range to 2006–2024", an "MAE: 1.84 years" (`instYr` here also holds earlier
+  years, from other sources). The v2.1 README: "When restricted to arrays verifiable through
+  high-resolution satellite and aerial imagery (hand-delineated spatial data sources and/or
+  containing panel-row information ~ low commission error), the dataset contains 15,835
+  arrays, representing 179 GW<sub>DC</sub> and 3,032 km<sup>2</sup>". `sourceConf` rates each
+  geometry `high`, `medium` or `low`; filter on it when false positives matter.
+- **Not for.** Rooftop solar (the README's rooftop layer is not mirrored), or reported
+  capacity where `capMWDC` equals the estimate `capMWDCest` (the README: "gaps filled in by
+  **capMWDCest**"), or battery storage sizes (see Known gaps).
 
 ## Known gaps
 

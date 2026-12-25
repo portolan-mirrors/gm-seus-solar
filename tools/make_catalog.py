@@ -404,8 +404,11 @@ def fmt(v, nd=0) -> str:
 
 
 def dist_line(r: dict, col: str, k: int = 8) -> str:
-    vals = [(v, n) for v, n in r["distributions"][col] if v is not None][:k]
-    return "; ".join(f"`{v}` ({n:,})" for v, n in vals)
+    allv = [(v, n) for v, n in r["distributions"][col] if v is not None]
+    text = "; ".join(f"`{v}` ({n:,})" for v, n in allv[:k])
+    if len(allv) > k:
+        text += f"; and {len(allv) - k} more values ({sum(n for _v, n in allv[k:]):,} rows)"
+    return text
 
 
 def state_table(rep: dict, limit: int = 10) -> str:
@@ -496,10 +499,18 @@ def sources_table(r: dict) -> str:
             what = f"[{name}]({url})"
         else:
             base = next((k for k in gmseus.SOURCE_NAMES if str(v).startswith(k + "_")), None)
-            what = (f"{base}, with GM-SEUS georeferencing or digitizing (suffix not defined)"
-                    if base else "GM-SEUS's own digitizing or georeferencing (code not defined)")
+            if base:
+                what = f"{base}, with GM-SEUS georeferencing or digitizing (suffix not defined)"
+            elif str(v).startswith(("GMSEUS", "digMeta")):
+                what = "GM-SEUS's own digitizing or georeferencing (code not defined)"
+            else:
+                what = "Not named in the README's source list"
         rows.append(f"| `{v}` | {n:,} | {what} |")
-    return ("## Boundary sources\n\nWhere each array outline came from, counted at build time. "
+    nb = dict(map(tuple, r["distributions"]["newBound"]))
+    redrawn = nb.get(1, 0) + nb.get("1", 0)
+    return ("## Boundary sources\n\nThe dataset each array is attributed to, counted at build "
+            f"time. {redrawn:,} arrays have `newBound = 1`: their outline is GM-SEUS's own "
+            "buffer-dissolve-erode of panel-rows, whatever the `Source`. "
             "The v2.1 README: the `Source` attribution records \"the original spatial source "
             "and the georeferencing or digitization method for arrays derived from v1.0 point "
             "data\"; it does not define each compound code.\n\n" + "\n".join(rows) + "\n")
@@ -757,6 +768,7 @@ def root(colls: list[dict], rep: dict, up: dict) -> None:
     arrays_pq = f"{PUBLIC}/arrays/arrays.parquet"
     lag = lag_note(up)
     lag = f"{lag} " if lag else ""
+    storage_not_for = (", or battery storage sizes (see Known gaps)" if storage_empty(a) else "")
     storage_gap = ("- **Battery storage values.** The README lists `storMW`, `storMWh` and "
                    "`storInstYr`\n  \"from LBNL USS\", but every row holds -9999 in "
                    f"{ver} (the [arrays agent guide](arrays/AGENTS.md) has the check).\n"
@@ -808,16 +820,16 @@ In all, {a['totals']['totArea_m2'] / 1e6:,.0f} km² over {len(a['by_state'])} va
 - **What it is for.** The request that started this mirror
   ([portolan-data#206]({ISSUE})): measure the land area of solar, and join arrays to land
   cover and grid data. `totArea`, `capMWDC` and the outlines support that directly.
-- **Accuracy, as the authors state it (v2.1 README).** The installation-year method has an
-  "MAE: 1.84 years". Restricted "to arrays verifiable through high-resolution satellite and
-  aerial imagery (hand-delineated spatial data sources and/or containing panel-row
-  information ~ low commission error), the dataset contains 15,835 arrays, representing 179
-  GW<sub>DC</sub> and 3,032 km<sup>2</sup>": the remaining arrays carry more risk of being
-  wrong. `sourceConf` rates each geometry `high`, `medium` or `low`; filter on it when false
-  positives matter.
-- **Not for.** Rooftop or residential solar (not in these layers), reported capacity where
-  `capMWDC` equals the estimate `capMWDCest` (it was filled in), or battery storage sizes (see
-  below).
+- **Accuracy, as the authors state it.** The v2.0 README gives the installation-year method,
+  "extending range to 2006–2024", an "MAE: 1.84 years" (`instYr` here also holds earlier
+  years, from other sources). The v2.1 README: "When restricted to arrays verifiable through
+  high-resolution satellite and aerial imagery (hand-delineated spatial data sources and/or
+  containing panel-row information ~ low commission error), the dataset contains 15,835
+  arrays, representing 179 GW<sub>DC</sub> and 3,032 km<sup>2</sup>". `sourceConf` rates each
+  geometry `high`, `medium` or `low`; filter on it when false positives matter.
+- **Not for.** Rooftop solar (the README's rooftop layer is not mirrored), or reported
+  capacity where `capMWDC` equals the estimate `capMWDCest` (the README: "gaps filled in by
+  **capMWDCest**"){storage_not_for}.
 
 ## Known gaps
 

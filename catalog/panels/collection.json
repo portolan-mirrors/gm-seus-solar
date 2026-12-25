@@ -281,7 +281,7 @@
     {
       "name": "arrayID",
       "type": "float64",
-      "description": "README: \"unique numeric ID of each solar array in GM-SEUS that the panel-row is associated with, unitless. A float in the GeoPackage (whole numbers); null in some rows, and some ids are not in the arrays layer (see the agent guide).\""
+      "description": "README: \"unique numeric ID of each solar array in GM-SEUS that the panel-row is associated with, unitless\". Measured: a float in the GeoPackage (whole numbers); null in some rows, and some ids are not in the arrays layer (see the agent guide)."
     },
     {
       "name": "rowArea",
@@ -301,7 +301,7 @@
     {
       "name": "rowAzimuth",
       "type": "float64",
-      "description": "README: \"azimuth of the panel-row, with 0 at North, degrees. Measured: values run from 90 to 540 and about a third are 360 or more; subtract 360 for a compass bearing (see the agent guide).\""
+      "description": "README: \"azimuth of the panel-row, with 0 at North, degrees\". Measured: values run from 90 to 540 and about a third are 360 or more; subtract 360 for a compass bearing (see the agent guide)."
     },
     {
       "name": "rowMount",
