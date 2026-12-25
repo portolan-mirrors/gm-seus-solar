@@ -726,7 +726,7 @@ LIMIT 10;
                   "<!-- claim-check: SELECT 1 FROM read_parquet('" + data + "') WHERE rowAzimuth "
                   "< 0 OR rowAzimuth > 540 LIMIT 1 -->",
                   (f"- {r['invalid_geometries']} geometries are not valid (OGC); "
-                   "`ST_MakeValid` them before overlays." if r["invalid_geometries"] else ""),
+                   "`ST_MakeValid` them before overlays." if r["invalid_geometries"] else None),
                   "- `Source` names the array's source, not the panel-row's; use `pnlSource` "
                   "for where the outline came from.",
                   f"- `rowSpace` is -9999 in {r['missing']['rowSpace']['code']:,} rows.",
@@ -739,13 +739,13 @@ LIMIT 10;
                   "read_parquet('" + data + "') WHERE arrayID = 3568) WHERE other > 0 OR n = 0 "
                   "UNION ALL SELECT 1 FROM read_parquet('" + other + "') WHERE arrayID = 3568 "
                   "AND mount <> 'fixed_axis' -->",
-                  "- 3.4 million rows: filter on the `bbox` column first (see the catalog "
+                  f"- {r['rows']:,} rows: filter on the `bbox` column first (see the catalog "
                   "guide) so DuckDB reads only the row groups it needs.",
                   ""]
     fills = fill_table(r)
     if fills:
         parts += ["## What is filled in", "", fills]
-    return "\n".join(parts)
+    return "\n".join(p for p in parts if p is not None)
 
 
 def root(colls: list[dict], rep: dict, up: dict) -> None:
