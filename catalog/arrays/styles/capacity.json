@@ -1,0 +1,217 @@
+{
+  "version": 8,
+  "name": "Solar arrays by DC capacity",
+  "metadata": {
+    "portolan:collection": "arrays",
+    "description": "Arrays coloured by installed DC capacity (`capMWDC`, reported or estimated)."
+  },
+  "sources": {
+    "arrays": {
+      "type": "vector",
+      "url": "pmtiles://../arrays.pmtiles",
+      "attribution": "GM-SEUS, Stid et al., Michigan State University, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "arrays",
+      "type": "fill",
+      "source": "arrays",
+      "source-layer": "arrays",
+      "paint": {
+        "fill-color": [
+          "case",
+          [
+            "<",
+            [
+              "to-number",
+              [
+                "get",
+                "capMWDC"
+              ],
+              -9999
+            ],
+            0
+          ],
+          "#9e9e9e",
+          [
+            "step",
+            [
+              "to-number",
+              [
+                "get",
+                "capMWDC"
+              ],
+              -9999
+            ],
+            "#ffffb2",
+            1,
+            "#fecc5c",
+            5,
+            "#fd8d3c",
+            20,
+            "#f03b20",
+            100,
+            "#bd0026"
+          ]
+        ],
+        "fill-opacity": 0.7
+      }
+    },
+    {
+      "id": "arrays-outline",
+      "type": "line",
+      "source": "arrays",
+      "source-layer": "arrays",
+      "paint": {
+        "line-color": [
+          "case",
+          [
+            "<",
+            [
+              "to-number",
+              [
+                "get",
+                "capMWDC"
+              ],
+              -9999
+            ],
+            0
+          ],
+          "#9e9e9e",
+          [
+            "step",
+            [
+              "to-number",
+              [
+                "get",
+                "capMWDC"
+              ],
+              -9999
+            ],
+            "#ffffb2",
+            1,
+            "#fecc5c",
+            5,
+            "#fd8d3c",
+            20,
+            "#f03b20",
+            100,
+            "#bd0026"
+          ]
+        ],
+        "line-opacity": 0.9,
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.2,
+          10,
+          0.8,
+          14,
+          0.4
+        ]
+      }
+    },
+    {
+      "id": "arrays-centroids",
+      "type": "circle",
+      "source": "arrays",
+      "source-layer": "arrays-centroids",
+      "maxzoom": 10,
+      "paint": {
+        "circle-color": [
+          "case",
+          [
+            "<",
+            [
+              "to-number",
+              [
+                "get",
+                "capMWDC"
+              ],
+              -9999
+            ],
+            0
+          ],
+          "#9e9e9e",
+          [
+            "step",
+            [
+              "to-number",
+              [
+                "get",
+                "capMWDC"
+              ],
+              -9999
+            ],
+            "#ffffb2",
+            1,
+            "#fecc5c",
+            5,
+            "#fd8d3c",
+            20,
+            "#f03b20",
+            100,
+            "#bd0026"
+          ]
+        ],
+        "circle-opacity": 0.85,
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          [
+            "step",
+            [
+              "get",
+              "totArea"
+            ],
+            1.6,
+            100000,
+            2.4,
+            1000000,
+            3.4
+          ],
+          9,
+          [
+            "step",
+            [
+              "get",
+              "totArea"
+            ],
+            3,
+            100000,
+            4.5,
+            1000000,
+            6.5
+          ]
+        ],
+        "circle-stroke-color": "#ffffff",
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0,
+          8,
+          0.5
+        ]
+      }
+    }
+  ]
+}

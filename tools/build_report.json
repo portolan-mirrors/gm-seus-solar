@@ -1,0 +1,1606 @@
+{
+ "collections": {
+  "arrays": {
+   "bbox": [
+    -124.213137,
+    24.633167,
+    -67.147353,
+    48.99908
+   ],
+   "by_state": [
+    [
+     "48",
+     531,
+     875405565,
+     51004.1
+    ],
+    [
+     "06",
+     5078,
+     622911070,
+     36112.7
+    ],
+    [
+     "12",
+     382,
+     248647259,
+     17260.5
+    ],
+    [
+     "04",
+     648,
+     166486854,
+     10021.0
+    ],
+    [
+     "37",
+     967,
+     146167332,
+     10218.5
+    ],
+    [
+     "13",
+     466,
+     127463144,
+     8254.0
+    ],
+    [
+     "32",
+     196,
+     124570032,
+     6000.6
+    ],
+    [
+     "18",
+     338,
+     98199067,
+     7591.9
+    ],
+    [
+     "51",
+     237,
+     96159002,
+     6374.2
+    ],
+    [
+     "39",
+     300,
+     92920910,
+     5590.2
+    ],
+    [
+     "17",
+     604,
+     88988213,
+     6095.8
+    ],
+    [
+     "49",
+     125,
+     82807251,
+     5013.7
+    ],
+    [
+     "36",
+     1070,
+     76960326,
+     5328.3
+    ],
+    [
+     "35",
+     239,
+     74388330,
+     4231.9
+    ],
+    [
+     "08",
+     425,
+     67555033,
+     3705.8
+    ],
+    [
+     "05",
+     172,
+     62021199,
+     3924.1
+    ],
+    [
+     "26",
+     238,
+     60251400,
+     3490.5
+    ],
+    [
+     "55",
+     243,
+     53748777,
+     3177.6
+    ],
+    [
+     "27",
+     737,
+     47954698,
+     3279.8
+    ],
+    [
+     "45",
+     225,
+     45770874,
+     2853.3
+    ],
+    [
+     "28",
+     62,
+     37570117,
+     2324.8
+    ],
+    [
+     "25",
+     1066,
+     36389703,
+     2858.7
+    ],
+    [
+     "41",
+     267,
+     32501737,
+     1686.6
+    ],
+    [
+     "22",
+     42,
+     27107615,
+     1621.5
+    ],
+    [
+     "21",
+     55,
+     25514514,
+     1689.3
+    ],
+    [
+     "42",
+     276,
+     24488721,
+     1831.1
+    ],
+    [
+     "29",
+     259,
+     24287617,
+     1405.4
+    ],
+    [
+     "24",
+     417,
+     24041269,
+     2253.3
+    ],
+    [
+     "23",
+     333,
+     22645515,
+     1853.0
+    ],
+    [
+     "47",
+     131,
+     21437688,
+     1397.5
+    ],
+    [
+     "16",
+     136,
+     21269493,
+     920.5
+    ],
+    [
+     "01",
+     61,
+     19781259,
+     1236.7
+    ],
+    [
+     "34",
+     584,
+     18840968,
+     1589.7
+    ],
+    [
+     "19",
+     176,
+     15124712,
+     1039.1
+    ],
+    [
+     "20",
+     73,
+     9933663,
+     618.6
+    ],
+    [
+     "53",
+     46,
+     8915402,
+     495.3
+    ],
+    [
+     "40",
+     46,
+     8400353,
+     393.3
+    ],
+    [
+     "09",
+     204,
+     7889671,
+     735.2
+    ],
+    [
+     "44",
+     123,
+     7103094,
+     603.3
+    ],
+    [
+     "50",
+     574,
+     6998361,
+     486.1
+    ],
+    [
+     "56",
+     19,
+     5676600,
+     337.5
+    ],
+    [
+     "46",
+     21,
+     5199684,
+     265.5
+    ],
+    [
+     "30",
+     47,
+     4987588,
+     262.2
+    ],
+    [
+     "31",
+     61,
+     4196080,
+     290.6
+    ],
+    [
+     "10",
+     71,
+     2569354,
+     184.8
+    ],
+    [
+     "54",
+     12,
+     1896143,
+     167.4
+    ],
+    [
+     "33",
+     78,
+     1043468,
+     85.5
+    ],
+    [
+     "38",
+     22,
+     668245,
+     37.9
+    ],
+    [
+     "11",
+     19,
+     226040,
+     32.4
+    ]
+   ],
+   "columns": [
+    [
+     "nativeID",
+     "VARCHAR"
+    ],
+    [
+     "name",
+     "VARCHAR"
+    ],
+    [
+     "instYr",
+     "BIGINT"
+    ],
+    [
+     "capMWDC",
+     "DOUBLE"
+    ],
+    [
+     "capMWAC",
+     "DOUBLE"
+    ],
+    [
+     "storage",
+     "VARCHAR"
+    ],
+    [
+     "storTech",
+     "VARCHAR"
+    ],
+    [
+     "storMW",
+     "DOUBLE"
+    ],
+    [
+     "storMWh",
+     "DOUBLE"
+    ],
+    [
+     "storInstYr",
+     "DOUBLE"
+    ],
+    [
+     "modType",
+     "VARCHAR"
+    ],
+    [
+     "grndCvr",
+     "VARCHAR"
+    ],
+    [
+     "tilt",
+     "DOUBLE"
+    ],
+    [
+     "mount",
+     "VARCHAR"
+    ],
+    [
+     "Source",
+     "VARCHAR"
+    ],
+    [
+     "latitude",
+     "DOUBLE"
+    ],
+    [
+     "longitude",
+     "DOUBLE"
+    ],
+    [
+     "newBound",
+     "BIGINT"
+    ],
+    [
+     "totArea",
+     "BIGINT"
+    ],
+    [
+     "totRowArea",
+     "DOUBLE"
+    ],
+    [
+     "numRow",
+     "BIGINT"
+    ],
+    [
+     "GCR1",
+     "DOUBLE"
+    ],
+    [
+     "GCR2",
+     "DOUBLE"
+    ],
+    [
+     "effInit",
+     "DOUBLE"
+    ],
+    [
+     "STATEFP",
+     "VARCHAR"
+    ],
+    [
+     "COUNTYFP",
+     "VARCHAR"
+    ],
+    [
+     "instYrEst",
+     "DOUBLE"
+    ],
+    [
+     "capMWDCest",
+     "DOUBLE"
+    ],
+    [
+     "capMWACest",
+     "DOUBLE"
+    ],
+    [
+     "avgAzimuth",
+     "DOUBLE"
+    ],
+    [
+     "avgLength",
+     "DOUBLE"
+    ],
+    [
+     "avgWidth",
+     "DOUBLE"
+    ],
+    [
+     "avgSpace",
+     "DOUBLE"
+    ],
+    [
+     "tiltEst",
+     "DOUBLE"
+    ],
+    [
+     "version",
+     "VARCHAR"
+    ],
+    [
+     "arrayID",
+     "BIGINT"
+    ],
+    [
+     "sourceConf",
+     "VARCHAR"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('OGC:CRS84')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "distributions": {
+    "STATEFP": [
+     [
+      "06",
+      5078
+     ],
+     [
+      "36",
+      1070
+     ],
+     [
+      "25",
+      1066
+     ],
+     [
+      "37",
+      967
+     ],
+     [
+      "27",
+      737
+     ],
+     [
+      "04",
+      648
+     ],
+     [
+      "17",
+      604
+     ],
+     [
+      "34",
+      584
+     ],
+     [
+      "50",
+      574
+     ],
+     [
+      "48",
+      531
+     ],
+     [
+      "13",
+      466
+     ],
+     [
+      "08",
+      425
+     ],
+     [
+      "24",
+      417
+     ],
+     [
+      "12",
+      382
+     ],
+     [
+      "18",
+      338
+     ],
+     [
+      "23",
+      333
+     ],
+     [
+      "39",
+      300
+     ],
+     [
+      "42",
+      276
+     ],
+     [
+      "41",
+      267
+     ],
+     [
+      "29",
+      259
+     ],
+     [
+      "55",
+      243
+     ],
+     [
+      "35",
+      239
+     ],
+     [
+      "26",
+      238
+     ],
+     [
+      "51",
+      237
+     ],
+     [
+      "45",
+      225
+     ],
+     [
+      "09",
+      204
+     ],
+     [
+      "32",
+      196
+     ],
+     [
+      "19",
+      176
+     ],
+     [
+      "05",
+      172
+     ],
+     [
+      "16",
+      136
+     ],
+     [
+      "47",
+      131
+     ],
+     [
+      "49",
+      125
+     ],
+     [
+      "44",
+      123
+     ],
+     [
+      "33",
+      78
+     ],
+     [
+      "20",
+      73
+     ],
+     [
+      "10",
+      71
+     ],
+     [
+      "28",
+      62
+     ],
+     [
+      "01",
+      61
+     ],
+     [
+      "31",
+      61
+     ],
+     [
+      "21",
+      55
+     ],
+     [
+      "30",
+      47
+     ],
+     [
+      "40",
+      46
+     ],
+     [
+      "53",
+      46
+     ],
+     [
+      "22",
+      42
+     ],
+     [
+      "38",
+      22
+     ],
+     [
+      "46",
+      21
+     ],
+     [
+      "11",
+      19
+     ],
+     [
+      "56",
+      19
+     ],
+     [
+      "54",
+      12
+     ]
+    ],
+    "Source": [
+     [
+      "USPVDB",
+      6170
+     ],
+     [
+      "OSM",
+      5024
+     ],
+     [
+      "TZSAM",
+      2654
+     ],
+     [
+      "CECSFC",
+      2234
+     ],
+     [
+      "GMSEUSdigArraysPanels_v2_0",
+      1150
+     ],
+     [
+      "GRW",
+      906
+     ],
+     [
+      "CCVPV",
+      154
+     ],
+     [
+      "CWSD",
+      68
+     ],
+     [
+      "OSM_metaGeoref_v2_1",
+      65
+     ],
+     [
+      "digMeta_v2_1",
+      49
+     ],
+     [
+      "OSM_digMetaGeoref_v2_1",
+      10
+     ],
+     [
+      "TZSAM_digMetaGeoref_v2_1",
+      10
+     ],
+     [
+      "TZSAM_metaGeoref_v2_1",
+      5
+     ],
+     [
+      "CWSD_metaGeoref_v2_1",
+      2
+     ],
+     [
+      "CCVPV_metaGeoref_v2_1",
+      1
+     ]
+    ],
+    "grndCvr": [
+     [
+      "unknown",
+      16840
+     ],
+     [
+      "impervious",
+      1124
+     ],
+     [
+      "vegetation",
+      538
+     ]
+    ],
+    "modType": [
+     [
+      "c-si",
+      17861
+     ],
+     [
+      "cdte",
+      527
+     ],
+     [
+      "cigs",
+      35
+     ],
+     [
+      "thin-film-other",
+      30
+     ],
+     [
+      "thin-film",
+      27
+     ],
+     [
+      "csp",
+      13
+     ],
+     [
+      "a-si",
+      9
+     ]
+    ],
+    "mount": [
+     [
+      "fixed_axis",
+      8727
+     ],
+     [
+      "unknown",
+      4015
+     ],
+     [
+      "single_axis",
+      3533
+     ],
+     [
+      "dual_axis",
+      794
+     ],
+     [
+      "mixed_fs",
+      591
+     ],
+     [
+      "mixed_df",
+      394
+     ],
+     [
+      "mixed",
+      282
+     ],
+     [
+      "mixed_dfs",
+      122
+     ],
+     [
+      "mixed_ds",
+      44
+     ]
+    ],
+    "newBound": [
+     [
+      0,
+      12908
+     ],
+     [
+      1,
+      5594
+     ]
+    ],
+    "sourceConf": [
+     [
+      "high",
+      15451
+     ],
+     [
+      "low",
+      2667
+     ],
+     [
+      "medium",
+      384
+     ]
+    ],
+    "storTech": [
+     [
+      "Unknown",
+      18339
+     ],
+     [
+      "LIB",
+      115
+     ],
+     [
+      "Lithium-Ion",
+      28
+     ],
+     [
+      "Lithium-ion",
+      9
+     ],
+     [
+      "Battery",
+      3
+     ],
+     [
+      "LFP",
+      3
+     ],
+     [
+      "Molten Salt",
+      2
+     ],
+     [
+      "Lithium iron phosphate",
+      1
+     ],
+     [
+      "NIB",
+      1
+     ],
+     [
+      "Zinc",
+      1
+     ]
+    ],
+    "storage": [
+     [
+      "Unknown",
+      13801
+     ],
+     [
+      "Yes",
+      4701
+     ]
+    ],
+    "version": [
+     [
+      "v2_0",
+      12336
+     ],
+     [
+      "v2_1",
+      6166
+     ]
+    ]
+   },
+   "empty_geometries": 0,
+   "geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+   ],
+   "gpkg_last_change": "2026-07-20T02:36:30.939Z",
+   "invalid_geometries": 10,
+   "latlon_offset_max_deg": 3.7084553789166006e-05,
+   "match": {
+    "mount": [
+     [
+      "fixed_axis",
+      8727
+     ],
+     [
+      "unknown",
+      4015
+     ],
+     [
+      "single_axis",
+      3533
+     ],
+     [
+      "dual_axis",
+      794
+     ],
+     [
+      "mixed_fs",
+      591
+     ],
+     [
+      "mixed_df",
+      394
+     ],
+     [
+      "mixed",
+      282
+     ],
+     [
+      "mixed_dfs",
+      122
+     ],
+     [
+      "mixed_ds",
+      44
+     ]
+    ]
+   },
+   "member": "GMSEUS/GPKG/GMSEUS_Arrays_Final_2025_v2_1.gpkg",
+   "missing": {
+    "COUNTYFP": {
+     "code": 0,
+     "null": 0
+    },
+    "GCR1": {
+     "code": 0,
+     "null": 0
+    },
+    "GCR2": {
+     "code": 0,
+     "null": 0
+    },
+    "STATEFP": {
+     "code": 0,
+     "null": 0
+    },
+    "Source": {
+     "code": 0,
+     "null": 0
+    },
+    "arrayID": {
+     "code": 0,
+     "null": 0
+    },
+    "avgAzimuth": {
+     "code": 6007,
+     "null": 0
+    },
+    "avgLength": {
+     "code": 6007,
+     "null": 0
+    },
+    "avgSpace": {
+     "code": 6007,
+     "null": 0
+    },
+    "avgWidth": {
+     "code": 6007,
+     "null": 0
+    },
+    "capMWAC": {
+     "code": 0,
+     "null": 0
+    },
+    "capMWACest": {
+     "code": 193,
+     "null": 0
+    },
+    "capMWDC": {
+     "code": 0,
+     "null": 0
+    },
+    "capMWDCest": {
+     "code": 193,
+     "null": 0
+    },
+    "effInit": {
+     "code": 9,
+     "null": 0
+    },
+    "grndCvr": {
+     "code": 0,
+     "null": 0
+    },
+    "instYr": {
+     "code": 0,
+     "null": 0
+    },
+    "instYrEst": {
+     "code": 243,
+     "null": 0
+    },
+    "latitude": {
+     "code": 0,
+     "null": 0
+    },
+    "longitude": {
+     "code": 0,
+     "null": 0
+    },
+    "modType": {
+     "code": 0,
+     "null": 0
+    },
+    "mount": {
+     "code": 0,
+     "null": 0
+    },
+    "name": {
+     "code": 0,
+     "null": 12037
+    },
+    "nativeID": {
+     "code": 0,
+     "null": 0
+    },
+    "newBound": {
+     "code": 0,
+     "null": 0
+    },
+    "numRow": {
+     "code": 0,
+     "null": 0
+    },
+    "sourceConf": {
+     "code": 0,
+     "null": 0
+    },
+    "storInstYr": {
+     "code": 18502,
+     "null": 0
+    },
+    "storMW": {
+     "code": 18502,
+     "null": 0
+    },
+    "storMWh": {
+     "code": 18502,
+     "null": 0
+    },
+    "storTech": {
+     "code": 0,
+     "null": 0
+    },
+    "storage": {
+     "code": 0,
+     "null": 0
+    },
+    "tilt": {
+     "code": 6188,
+     "null": 0
+    },
+    "tiltEst": {
+     "code": 8448,
+     "null": 0
+    },
+    "totArea": {
+     "code": 0,
+     "null": 0
+    },
+    "totRowArea": {
+     "code": 0,
+     "null": 0
+    },
+    "version": {
+     "code": 0,
+     "null": 0
+    }
+   },
+   "numeric": {
+    "GCR1": {
+     "count": 18502,
+     "max": 1.0,
+     "min": 0.1,
+     "quantiles": [
+      0.37901,
+      0.5354,
+      0.7346900000000002
+     ]
+    },
+    "avgAzimuth": {
+     "count": 12495,
+     "max": 540.0,
+     "min": 90.22,
+     "quantiles": [
+      165.24,
+      191.36,
+      518.016
+     ]
+    },
+    "capMWAC": {
+     "count": 18502,
+     "max": 1128.931,
+     "min": 0.003,
+     "quantiles": [
+      0.054,
+      1.0,
+      10.0
+     ]
+    },
+    "capMWDC": {
+     "count": 18502,
+     "max": 1467.61,
+     "min": 0.003,
+     "quantiles": [
+      0.07,
+      1.332,
+      13.5
+     ]
+    },
+    "effInit": {
+     "count": 18493,
+     "max": 0.21,
+     "min": 0.12,
+     "quantiles": [
+      0.15,
+      0.18,
+      0.21
+     ]
+    },
+    "instYr": {
+     "count": 18502,
+     "max": 2025,
+     "min": 1985,
+     "quantiles": [
+      2012.0,
+      2018.0,
+      2023.0
+     ]
+    },
+    "numRow": {
+     "count": 18502,
+     "max": 90145,
+     "min": 0,
+     "quantiles": [
+      0.0,
+      5.0,
+      119.0
+     ]
+    },
+    "tilt": {
+     "count": 12314,
+     "max": 90.0,
+     "min": 0.0,
+     "quantiles": [
+      10.0,
+      29.0,
+      38.0
+     ]
+    },
+    "totArea": {
+     "count": 18502,
+     "max": 18802359,
+     "min": 30,
+     "quantiles": [
+      687.1000000000001,
+      17077.5,
+      199298.5000000011
+     ]
+    }
+   },
+   "reader_duplicates": 0,
+   "row_hash": "170318603888848862533372:18502",
+   "rows": 18502,
+   "source_area_m2": 3686090322,
+   "step_counts": {
+    "capacity": {
+     "classes": [
+      7794,
+      6539,
+      2578,
+      920,
+      671
+     ],
+     "missing": 0
+    },
+    "install-year": {
+     "classes": [
+      633,
+      3334,
+      3706,
+      4984,
+      2840,
+      3005
+     ],
+     "missing": 0
+    }
+   },
+   "storage_yes_with_mw": [
+    4701,
+    0
+   ],
+   "table": "GMSEUS_Arrays_Final_2025_v2_1",
+   "tile_columns": [
+    "arrayID",
+    "name",
+    "Source",
+    "mount",
+    "modType",
+    "instYr",
+    "capMWDC",
+    "capMWAC",
+    "totArea",
+    "numRow",
+    "grndCvr",
+    "storage",
+    "sourceConf",
+    "STATEFP"
+   ],
+   "tile_layers": [
+    "arrays",
+    "arrays-centroids"
+   ],
+   "tippecanoe": [
+    "-Z0",
+    "-z14",
+    "-r1",
+    "--no-feature-limit",
+    "--no-tile-size-limit"
+   ],
+   "totals": {
+    "capMWAC": 182173.755,
+    "capMWDC": 228231.417,
+    "numRow": 3428289,
+    "totArea_m2": 3686081010,
+    "with_rows": 12446
+   },
+   "years": [
+    1985,
+    2025
+   ]
+  },
+  "panels": {
+   "bbox": [
+    -124.213137,
+    24.633167,
+    -67.482662,
+    48.99908
+   ],
+   "columns": [
+    [
+     "panelID",
+     "BIGINT"
+    ],
+    [
+     "Source",
+     "VARCHAR"
+    ],
+    [
+     "pnlSource",
+     "VARCHAR"
+    ],
+    [
+     "arrayID",
+     "DOUBLE"
+    ],
+    [
+     "rowArea",
+     "DOUBLE"
+    ],
+    [
+     "rowWidth",
+     "DOUBLE"
+    ],
+    [
+     "rowLength",
+     "DOUBLE"
+    ],
+    [
+     "rowAzimuth",
+     "DOUBLE"
+    ],
+    [
+     "rowMount",
+     "VARCHAR"
+    ],
+    [
+     "rowSpace",
+     "DOUBLE"
+    ],
+    [
+     "version",
+     "VARCHAR"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('OGC:CRS84')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "distributions": {
+    "Source": [
+     [
+      "USPVDB",
+      1249430
+     ],
+     [
+      "OSM",
+      1236054
+     ],
+     [
+      "GMSEUSgeoref_v2_0",
+      516388
+     ],
+     [
+      "CCVPV",
+      200008
+     ],
+     [
+      "CECSFC",
+      107149
+     ],
+     [
+      "TZSAM",
+      51515
+     ],
+     [
+      "GRW",
+      25067
+     ],
+     [
+      "GMSEUSdigArraysPanels_v2_0",
+      23149
+     ],
+     [
+      "SAM",
+      14554
+     ],
+     [
+      "GMSEUSgeorect",
+      4073
+     ],
+     [
+      "CWSD",
+      1770
+     ]
+    ],
+    "pnlSource": [
+     [
+      "GMSEUS_NAIP_v2_0",
+      1918219
+     ],
+     [
+      "OSM",
+      1175115
+     ],
+     [
+      "CCVPV",
+      200008
+     ],
+     [
+      "GMSEUS_NAIP_v1_0",
+      112669
+     ],
+     [
+      "GMSEUSdigArraysPanels_v2_0",
+      23146
+     ]
+    ],
+    "rowMount": [
+     [
+      "single_axis",
+      1828314
+     ],
+     [
+      "fixed_axis",
+      1416206
+     ],
+     [
+      "dual_axis",
+      184637
+     ]
+    ],
+    "version": [
+     [
+      "v2_0",
+      3429157
+     ]
+    ]
+   },
+   "empty_geometries": 0,
+   "geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+   ],
+   "gpkg_last_change": "2026-02-03T17:25:38.927Z",
+   "invalid_geometries": 0,
+   "match": {
+    "pnlSource": [
+     [
+      "GMSEUS_NAIP_v2_0",
+      1918219
+     ],
+     [
+      "OSM",
+      1175115
+     ],
+     [
+      "CCVPV",
+      200008
+     ],
+     [
+      "GMSEUS_NAIP_v1_0",
+      112669
+     ],
+     [
+      "GMSEUSdigArraysPanels_v2_0",
+      23146
+     ]
+    ],
+    "rowMount": [
+     [
+      "single_axis",
+      1828314
+     ],
+     [
+      "fixed_axis",
+      1416206
+     ],
+     [
+      "dual_axis",
+      184637
+     ]
+    ]
+   },
+   "member": "GMSEUS/GPKG/GMSEUS_Panels_Final_2025_v2_0.gpkg",
+   "missing": {
+    "Source": {
+     "code": 0,
+     "null": 0
+    },
+    "arrayID": {
+     "code": 0,
+     "null": 1044
+    },
+    "panelID": {
+     "code": 0,
+     "null": 0
+    },
+    "pnlSource": {
+     "code": 0,
+     "null": 0
+    },
+    "rowArea": {
+     "code": 0,
+     "null": 0
+    },
+    "rowAzimuth": {
+     "code": 0,
+     "null": 0
+    },
+    "rowLength": {
+     "code": 0,
+     "null": 0
+    },
+    "rowMount": {
+     "code": 0,
+     "null": 0
+    },
+    "rowSpace": {
+     "code": 43508,
+     "null": 0
+    },
+    "rowWidth": {
+     "code": 0,
+     "null": 0
+    },
+    "version": {
+     "code": 0,
+     "null": 0
+    }
+   },
+   "null_array_id": 1044,
+   "numeric": {
+    "rowArea": {
+     "count": 3429157,
+     "max": 9982.68,
+     "min": 15.01,
+     "quantiles": [
+      20.86,
+      100.74,
+      328.03
+     ]
+    },
+    "rowAzimuth": {
+     "count": 3429157,
+     "max": 540.0,
+     "min": 90.0,
+     "quantiles": [
+      99.75,
+      259.95,
+      463.44
+     ]
+    },
+    "rowLength": {
+     "count": 3429157,
+     "max": 737.38,
+     "min": 3.96,
+     "quantiles": [
+      10.4,
+      41.9,
+      93.28
+     ]
+    },
+    "rowSpace": {
+     "count": 3385649,
+     "max": 20.0,
+     "min": 0.01,
+     "quantiles": [
+      0.59,
+      2.06,
+      5.08
+     ]
+    },
+    "rowWidth": {
+     "count": 3429157,
+     "max": 135.33,
+     "min": 0.45,
+     "quantiles": [
+      1.78,
+      2.67,
+      4.51
+     ]
+    }
+   },
+   "orphan_array_ids": 314,
+   "orphan_rows": 76775,
+   "reader_duplicates": 0,
+   "row_hash": "31620391422522653115846212:3429157",
+   "rows": 3429157,
+   "source_area_m2": 527221000,
+   "table": "GMSEUS_Panels_Final_2025_v2_0",
+   "tile_columns": [
+    "panelID",
+    "arrayID",
+    "pnlSource",
+    "rowMount",
+    "rowAzimuth",
+    "rowArea"
+   ],
+   "tile_layers": [
+    "panels"
+   ],
+   "tippecanoe": [
+    "-Z0",
+    "-z14",
+    "--drop-densest-as-needed",
+    "--extend-zooms-if-still-dropping",
+    "--maximum-tile-bytes=1500000"
+   ],
+   "totals": {
+    "arrays": 12734,
+    "azimuth_360_plus": 1148100,
+    "rowArea_m2": 527221031.0
+   },
+   "years": [
+    1985,
+    2025
+   ]
+  }
+ },
+ "record_id": 21445384,
+ "sources": {
+  "arrays": {
+   "crc32": "9a3195c1",
+   "member": "GMSEUS/GPKG/GMSEUS_Arrays_Final_2025_v2_1.gpkg",
+   "size": 55058432
+  },
+  "panels": {
+   "crc32": "d4875dc7",
+   "member": "GMSEUS/GPKG/GMSEUS_Panels_Final_2025_v2_0.gpkg",
+   "size": 1355038720
+  }
+ },
+ "version": "v2.1",
+ "zip": {
+  "key": "GMSEUS.zip",
+  "md5": "af7803f20c3eeeabd32b85486932572e"
+ }
+}

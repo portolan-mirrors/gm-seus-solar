@@ -1,0 +1,333 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/scientific/v1.0.0/schema.json"
+  ],
+  "id": "panels",
+  "title": "GM-SEUS: solar panel-rows",
+  "description": "The README's description of the layer: \"Final panel-row dataset containing boundaries from existing datasets and newly delineated GM-SEUS panel-rows containing all panel-row-level attributes\". The GeoPackage `GMSEUS_Panels_Final_2025_v2_0.gpkg` of [GM-SEUS v2.1](https://zenodo.org/records/21445384) (Stid et al., Michigan State University) as GeoParquet with PMTiles. Every attribute is kept as published, including the -9999 missing code; the geometry is reprojected from EPSG:6350 to OGC:CRS84. CC BY 4.0. Read the [agent guide](AGENTS.md) before you query.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "solar",
+    "photovoltaic",
+    "energy infrastructure",
+    "land use",
+    "GM-SEUS",
+    "United States",
+    "solar panel-rows"
+  ],
+  "providers": [
+    {
+      "name": "Stid et al., Michigan State University (GM-SEUS)",
+      "description": "Compile GM-SEUS from existing solar datasets, machine learning and object-based image analysis, and publish each version on Zenodo under CC BY 4.0.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://github.com/stidjaco/GMSEUS"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Converts the final arrays and panel-rows GeoPackages of GM-SEUS to GeoParquet and PMTiles, writes the documentation, styles and thumbnails, and hosts the mirror on Source Cooperative.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/gm-seus-solar",
+      "email": "nissim@radiant.earth"
+    }
+  ],
+  "attribution": "GM-SEUS, Stid et al., Michigan State University",
+  "sci:doi": "10.5281/zenodo.21445384",
+  "sci:citation": "Stid, J., Kendall, A., Rapp, J., James Bingaman, Anctil, A., & Hyndman, D. (2026). GM-SEUS 2025: A harmonized dataset of ground-mounted solar energy in the US with enhanced metadata (Version v2.1) [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.21445384",
+  "sci:publications": [
+    {
+      "doi": "10.1038/s41597-025-05862-4",
+      "citation": "Stid, J.T., Kendall, A.D., Anctil, A., Rapp, J., Bingaman, J.C., Hyndman, D.W. A harmonized dataset of ground-mounted solar energy in the US with enhanced metadata. Sci Data 12, 1586 (2025). https://doi.org/10.1038/s41597-025-05862-4"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -124.213137,
+          24.633167,
+          -67.482662,
+          48.99908
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "1985-01-01T00:00:00Z",
+          "2025-12-31T23:59:59Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-25T14:14:35Z",
+  "gmseus:version": "v2.1",
+  "gmseus:zenodo_record": 21445384,
+  "gmseus:published": "2026-07-19",
+  "gmseus:member": "GMSEUS/GPKG/GMSEUS_Panels_Final_2025_v2_0.gpkg",
+  "assets": {
+    "data": {
+      "href": "./panels.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "GM-SEUS: solar panel-rows, GeoParquet (every source column)",
+      "description": "Every record and attribute of the GeoPackage, rows in Hilbert order, with a bbox covering column.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 433967866,
+      "file:checksum": "12203d8727d3b5649168c9e7f6938e5ba711df50b970acc6aa32b5bc1e8027828f1a",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 3429157
+    },
+    "pmtiles": {
+      "href": "./panels.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "GM-SEUS: solar panel-rows, PMTiles (layers: panels)",
+      "description": "Vector tiles, zoom 0 to 14, for the styles below. At low zooms tippecanoe drops the densest panel-rows to keep tiles small; at zoom 14 every panel-row is present. Carries `panelID`, `arrayID`, `pnlSource`, `rowMount`, `rowAzimuth`, `rowArea`.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 333728884,
+      "file:checksum": "12209ac1365b727d2efdd3f013e0fa7d01be98316af39dd69ccde70d48ab1de19bda",
+      "pmtiles:layers": [
+        "panels"
+      ]
+    },
+    "style-row-mount": {
+      "href": "./styles/row-mount.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Solar panel-rows by mount technology",
+      "description": "Panel-rows coloured by `rowMount` (fixed, single-axis or dual-axis tracking).",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1875,
+      "file:checksum": "12209dff2d77e7b9146ef4d1cb0e0d752d1c7f08c8ad91152a0f285105fe1d705bc5"
+    },
+    "style-panel-source": {
+      "href": "./styles/panel-source.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Solar panel-rows by outline source",
+      "description": "Panel-rows coloured by `pnlSource`: delineated by GM-SEUS from NAIP imagery (v1.0 or v2.0), hand-digitized for v2.0, from OpenStreetMap, or from the CCVPV dataset.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2191,
+      "file:checksum": "12202b9dce57b4330841f2d4f20d9f88b35bda07752382c02746abfea96227e2e3be"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "GM-SEUS: solar panel-rows: default style over a light basemap",
+      "description": "Rendered by tools/thumbnail.py from the PMTiles, framed on Catalina Solar and its neighbours, Kern County, California, drawn over the Esri World Light Gray Base basemap: Esri, HERE, Garmin, (c) OpenStreetMap contributors, and the GIS user community (Esri's terms, not CC BY 4.0).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 702370,
+      "file:checksum": "12200a184c09fd73c9a9507aa5257ead0f13bdcb0d3afa045f36fd3575889610160c"
+    },
+    "source": {
+      "href": "https://zenodo.org/api/records/21445384/files/GMSEUS.zip/content",
+      "type": "application/zip",
+      "title": "GMSEUS.zip, GM-SEUS v2.1 on Zenodo",
+      "description": "The archive this collection was converted from: its member `GMSEUS/GPKG/GMSEUS_Panels_Final_2025_v2_0.gpkg` (1,355,038,720 bytes, CRC-32 d4875dc7). The checksum is Zenodo's MD5 of the whole archive.",
+      "roles": [
+        "source"
+      ],
+      "file:size": 3683633930,
+      "file:checksum": "d50110af7803f20c3eeeabd32b85486932572e"
+    },
+    "documentation": {
+      "href": "https://zenodo.org/api/records/21445384/files/README.txt/content",
+      "type": "text/plain",
+      "title": "GM-SEUS v2.1 README.txt (Zenodo)",
+      "description": "The authors' README: version notes, the attribute fields of the arrays and panel-rows, and the input data sources. The column descriptions here quote it.",
+      "roles": [
+        "metadata"
+      ],
+      "file:size": 23191,
+      "file:checksum": "d50110347d7ad4c8539649d8a4ef3937ca2393"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "GM-SEUS: ground-mounted solar energy in the United States (arrays and panel-rows)"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "GM-SEUS: ground-mounted solar energy in the United States (arrays and panel-rows)"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/gm-seus-solar/panels/collection.json",
+      "type": "application/json",
+      "title": "GM-SEUS: solar panel-rows"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://zenodo.org/records/21445384",
+      "type": "text/html",
+      "title": "GM-SEUS v2.1 on Zenodo (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International (CC BY 4.0)"
+    },
+    {
+      "rel": "cite-as",
+      "href": "https://doi.org/10.5281/zenodo.21445384",
+      "type": "text/html",
+      "title": "GM-SEUS v2.1 dataset DOI (Zenodo)"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://doi.org/10.1038/s41597-025-05862-4",
+      "type": "text/html",
+      "title": "Stid et al. (2025), A harmonized dataset of ground-mounted solar energy in the US with enhanced metadata, Scientific Data"
+    },
+    {
+      "rel": "related",
+      "href": "https://doi.org/10.5281/zenodo.14827818",
+      "type": "text/html",
+      "title": "Every GM-SEUS version on Zenodo (concept DOI)"
+    },
+    {
+      "rel": "related",
+      "href": "https://github.com/stidjaco/GMSEUS",
+      "type": "text/html",
+      "title": "GM-SEUS processing code (GitHub)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/gm-seus-solar/panels/collection.json",
+      "type": "text/html",
+      "title": "GM-SEUS: solar panel-rows in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/gm-seus-solar",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/gm-seus-solar/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/gm-seus-solar",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./panels.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "GM-SEUS: solar panel-rows, PMTiles (layers: panels)",
+      "pmtiles:layers": [
+        "panels"
+      ]
+    }
+  ],
+  "table:columns": [
+    {
+      "name": "panelID",
+      "type": "int64",
+      "description": "README: \"unique numeric ID of the panel-row in GM-SEUS, unitless\""
+    },
+    {
+      "name": "Source",
+      "type": "string",
+      "description": "README: \"panel-row boundary source from OSM, CCVPV, or GM-SEUS, unitless\". Measured: the values are array-source names (`USPVDB`, `OSM`, `GMSEUSgeoref_v2_0`, `CCVPV`, `CECSFC`, `TZSAM`, ...); the panel-row source the README describes is in `pnlSource`."
+    },
+    {
+      "name": "pnlSource",
+      "type": "string",
+      "description": "Not in the README. Measured: the source of the panel-row outline (`GMSEUS_NAIP_v2_0` and `GMSEUS_NAIP_v1_0`: delineated by GM-SEUS from NAIP imagery; `OSM`; `CCVPV`; `GMSEUSdigArraysPanels_v2_0`: hand-digitized for v2.0), which is what the README's description of `Source` says."
+    },
+    {
+      "name": "arrayID",
+      "type": "float64",
+      "description": "README: \"unique numeric ID of each solar array in GM-SEUS that the panel-row is associated with, unitless. A float in the GeoPackage (whole numbers); null in some rows, and some ids are not in the arrays layer (see the agent guide).\""
+    },
+    {
+      "name": "rowArea",
+      "type": "float64",
+      "description": "README: \"top-down or apparent panel-row area directly from the output of image classification, m²\""
+    },
+    {
+      "name": "rowWidth",
+      "type": "float64",
+      "description": "README: \"length of the short edge of the panel-row, meters\""
+    },
+    {
+      "name": "rowLength",
+      "type": "float64",
+      "description": "README: \"length of the long edge of the panel-row, meters\""
+    },
+    {
+      "name": "rowAzimuth",
+      "type": "float64",
+      "description": "README: \"azimuth of the panel-row, with 0 at North, degrees. Measured: values run from 90 to 540 and about a third are 360 or more; subtract 360 for a compass bearing (see the agent guide).\""
+    },
+    {
+      "name": "rowMount",
+      "type": "string",
+      "description": "README: \"mount technology (fixed-axis, single-axis, or dual-axis) of the panel-row, unitless\""
+    },
+    {
+      "name": "rowSpace",
+      "type": "float64",
+      "description": "README: \"the inter-row spacing between the panel-row and the nearest panel-row in the azimuthal direction (fixed- and single-axis) or any direction (dual-axis), meters\" -9999 marks a missing value (43,508 rows)."
+    },
+    {
+      "name": "version",
+      "type": "string",
+      "description": "README: \"GM-SEUS version in which the panel-row geometry and attributes are derived. Each subsequent version will re-derive new geometries and the best delineation from each version will be selected, unitless\""
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "README: \"top-down or perceived geometry\". MultiPolygon, Polygon, WKB, reprojected by this mirror from the published EPSG:6350 (NAD83(2011) / Conus Albers) to OGC:CRS84 (longitude, latitude)."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Added by this mirror. The feature's bounding box (GeoParquet 1.1 covering), for fast spatial filters."
+    }
+  ],
+  "table:row_count": 3429157
+}

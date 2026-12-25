@@ -1,0 +1,223 @@
+{
+  "version": 8,
+  "name": "Solar arrays by installation year",
+  "metadata": {
+    "portolan:collection": "arrays",
+    "description": "Arrays coloured by installation year (`instYr`, reported or estimated)."
+  },
+  "sources": {
+    "arrays": {
+      "type": "vector",
+      "url": "pmtiles://../arrays.pmtiles",
+      "attribution": "GM-SEUS, Stid et al., Michigan State University, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "arrays",
+      "type": "fill",
+      "source": "arrays",
+      "source-layer": "arrays",
+      "paint": {
+        "fill-color": [
+          "case",
+          [
+            "<",
+            [
+              "to-number",
+              [
+                "get",
+                "instYr"
+              ],
+              -9999
+            ],
+            0
+          ],
+          "#9e9e9e",
+          [
+            "step",
+            [
+              "to-number",
+              [
+                "get",
+                "instYr"
+              ],
+              -9999
+            ],
+            "#fde725",
+            2010,
+            "#7ad151",
+            2015,
+            "#22a884",
+            2018,
+            "#2a788e",
+            2021,
+            "#414487",
+            2023,
+            "#440154"
+          ]
+        ],
+        "fill-opacity": 0.7
+      }
+    },
+    {
+      "id": "arrays-outline",
+      "type": "line",
+      "source": "arrays",
+      "source-layer": "arrays",
+      "paint": {
+        "line-color": [
+          "case",
+          [
+            "<",
+            [
+              "to-number",
+              [
+                "get",
+                "instYr"
+              ],
+              -9999
+            ],
+            0
+          ],
+          "#9e9e9e",
+          [
+            "step",
+            [
+              "to-number",
+              [
+                "get",
+                "instYr"
+              ],
+              -9999
+            ],
+            "#fde725",
+            2010,
+            "#7ad151",
+            2015,
+            "#22a884",
+            2018,
+            "#2a788e",
+            2021,
+            "#414487",
+            2023,
+            "#440154"
+          ]
+        ],
+        "line-opacity": 0.9,
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.2,
+          10,
+          0.8,
+          14,
+          0.4
+        ]
+      }
+    },
+    {
+      "id": "arrays-centroids",
+      "type": "circle",
+      "source": "arrays",
+      "source-layer": "arrays-centroids",
+      "maxzoom": 10,
+      "paint": {
+        "circle-color": [
+          "case",
+          [
+            "<",
+            [
+              "to-number",
+              [
+                "get",
+                "instYr"
+              ],
+              -9999
+            ],
+            0
+          ],
+          "#9e9e9e",
+          [
+            "step",
+            [
+              "to-number",
+              [
+                "get",
+                "instYr"
+              ],
+              -9999
+            ],
+            "#fde725",
+            2010,
+            "#7ad151",
+            2015,
+            "#22a884",
+            2018,
+            "#2a788e",
+            2021,
+            "#414487",
+            2023,
+            "#440154"
+          ]
+        ],
+        "circle-opacity": 0.85,
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          [
+            "step",
+            [
+              "get",
+              "totArea"
+            ],
+            1.6,
+            100000,
+            2.4,
+            1000000,
+            3.4
+          ],
+          9,
+          [
+            "step",
+            [
+              "get",
+              "totArea"
+            ],
+            3,
+            100000,
+            4.5,
+            1000000,
+            6.5
+          ]
+        ],
+        "circle-stroke-color": "#ffffff",
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0,
+          8,
+          0.5
+        ]
+      }
+    }
+  ]
+}

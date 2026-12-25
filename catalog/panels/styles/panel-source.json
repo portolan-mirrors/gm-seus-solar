@@ -1,0 +1,102 @@
+{
+  "version": 8,
+  "name": "Solar panel-rows by outline source",
+  "metadata": {
+    "portolan:collection": "panels",
+    "description": "Panel-rows coloured by `pnlSource`: delineated by GM-SEUS from NAIP imagery (v1.0 or v2.0), hand-digitized for v2.0, from OpenStreetMap, or from the CCVPV dataset."
+  },
+  "sources": {
+    "panels": {
+      "type": "vector",
+      "url": "pmtiles://../panels.pmtiles",
+      "attribution": "GM-SEUS, Stid et al., Michigan State University, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "panels",
+      "type": "fill",
+      "source": "panels",
+      "source-layer": "panels",
+      "paint": {
+        "fill-color": [
+          "case",
+          [
+            "has",
+            "pnlSource"
+          ],
+          [
+            "match",
+            [
+              "get",
+              "pnlSource"
+            ],
+            "GMSEUS_NAIP_v2_0",
+            "#1b9e77",
+            "OSM",
+            "#d95f02",
+            "CCVPV",
+            "#7570b3",
+            "GMSEUS_NAIP_v1_0",
+            "#66c2a5",
+            "GMSEUSdigArraysPanels_v2_0",
+            "#e7298a",
+            "#9e9e9e"
+          ],
+          "#9e9e9e"
+        ],
+        "fill-opacity": 0.7
+      }
+    },
+    {
+      "id": "panels-outline",
+      "type": "line",
+      "source": "panels",
+      "source-layer": "panels",
+      "paint": {
+        "line-color": [
+          "case",
+          [
+            "has",
+            "pnlSource"
+          ],
+          [
+            "match",
+            [
+              "get",
+              "pnlSource"
+            ],
+            "GMSEUS_NAIP_v2_0",
+            "#1b9e77",
+            "OSM",
+            "#d95f02",
+            "CCVPV",
+            "#7570b3",
+            "GMSEUS_NAIP_v1_0",
+            "#66c2a5",
+            "GMSEUSdigArraysPanels_v2_0",
+            "#e7298a",
+            "#9e9e9e"
+          ],
+          "#9e9e9e"
+        ],
+        "line-opacity": 0.9,
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.2,
+          10,
+          0.8,
+          14,
+          0.4
+        ]
+      }
+    }
+  ]
+}

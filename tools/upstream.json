@@ -1,0 +1,58 @@
+{
+ "concept_id": "14827818",
+ "record_id": 21445384,
+ "doi": "10.5281/zenodo.21445384",
+ "version": "v2.1",
+ "title": "GM-SEUS 2025: A harmonized dataset of ground-mounted solar energy in the US with enhanced metadata",
+ "published": "2026-07-19",
+ "license": "cc-by-4.0",
+ "files": [
+  {
+   "key": "Documentation.zip",
+   "size": 50324313,
+   "md5": "467f0382dcd573a079ac16b48e61fda6",
+   "url": "https://zenodo.org/api/records/21445384/files/Documentation.zip/content"
+  },
+  {
+   "key": "GMSEUS.zip",
+   "size": 3683633930,
+   "md5": "af7803f20c3eeeabd32b85486932572e",
+   "url": "https://zenodo.org/api/records/21445384/files/GMSEUS.zip/content"
+  },
+  {
+   "key": "LabeledImages.zip",
+   "size": 5062210167,
+   "md5": "30dc9b1bc0a96f6981a8b60dd4b3e8ff",
+   "url": "https://zenodo.org/api/records/21445384/files/LabeledImages.zip/content"
+  },
+  {
+   "key": "README.txt",
+   "size": 23191,
+   "md5": "347d7ad4c8539649d8a4ef3937ca2393",
+   "url": "https://zenodo.org/api/records/21445384/files/README.txt/content"
+  }
+ ],
+ "zip": {
+  "key": "GMSEUS.zip",
+  "size": 3683633930,
+  "md5": "af7803f20c3eeeabd32b85486932572e",
+  "url": "https://zenodo.org/api/records/21445384/files/GMSEUS.zip/content"
+ },
+ "members": {
+  "arrays": {
+   "name": "GMSEUS/GPKG/GMSEUS_Arrays_Final_2025_v2_1.gpkg",
+   "usize": 55058432,
+   "csize": 32910800,
+   "crc": 2586940865
+  },
+  "panels": {
+   "name": "GMSEUS/GPKG/GMSEUS_Panels_Final_2025_v2_0.gpkg",
+   "usize": 1355038720,
+   "csize": 576207954,
+   "crc": 3565641159
+  }
+ },
+ "checked": "2026-12-25T14:14:35Z",
+ "synced": "2026-12-25T14:14:35Z",
+ "data_synced": "2026-12-25T14:14:35Z"
+}
