@@ -543,10 +543,10 @@ ORDER BY panel_rows DESC;
 def limitations(cid: str, r: dict, up: dict) -> str:
     """Short, generated list; the agent guide has the detail and the checks."""
     if cid == "arrays":
-        items = [f"{r['invalid_geometries']} outlines are not valid (OGC) geometries.",
-                 "Numeric columns use -9999 for missing values; the README does not name the code.",
+        items = ["Numeric columns use -9999 for missing values; the README does not name the code.",
                  "`capMWDC`, `capMWAC`, `instYr` and `tilt` mix reported values with the "
-                 "authors' estimates (the README: \"gaps filled in by\" the `...Est` column).",
+                 "authors' estimates: the README fills their gaps from the matching `...Est` "
+                 "column.",
                  "`avgAzimuth` runs past 360."]
         if storage_empty(r):
             items.append("The battery storage values (`storMW`, `storMWh`, `storInstYr`) are "
@@ -557,10 +557,16 @@ def limitations(cid: str, r: dict, up: dict) -> str:
                  "`rowAzimuth` runs past 360.",
                  "`Source` holds array-source names; the panel-row outline source is the "
                  "undocumented `pnlSource`.",
-                 "Coverage is partial: only arrays with panel-row information have rows here."]
+                 # The README's count, quoted only for the record it was read from.
+                 ("Not every array has panel-rows: of the v2.1 README's 18,502 arrays, "
+                  "\"12,446 arrays (95 GW<sub>DC</sub>) include detailed panel-row "
+                  "geometries\"." if str(up["record_id"]) == "21445384"
+                  else "Not every array has panel-rows.")]
         lag = lag_note(up)
         if lag:
             items.insert(0, lag)
+    if r["invalid_geometries"]:
+        items.insert(0, f"{r['invalid_geometries']} geometries are not valid (OGC).")
     return ("## Known limitations\n\n" + "\n".join(f"- {i}" for i in items)
             + "\n\nThe [agent guide](AGENTS.md) has the counts, checks and workarounds.\n")
 
@@ -719,6 +725,8 @@ LIMIT 10;
                   "rows are 360 or more. Use `rowAzimuth % 360` for a compass bearing.",
                   "<!-- claim-check: SELECT 1 FROM read_parquet('" + data + "') WHERE rowAzimuth "
                   "< 0 OR rowAzimuth > 540 LIMIT 1 -->",
+                  (f"- {r['invalid_geometries']} geometries are not valid (OGC); "
+                   "`ST_MakeValid` them before overlays." if r["invalid_geometries"] else ""),
                   "- `Source` names the array's source, not the panel-row's; use `pnlSource` "
                   "for where the outline came from.",
                   f"- `rowSpace` is -9999 in {r['missing']['rowSpace']['code']:,} rows.",

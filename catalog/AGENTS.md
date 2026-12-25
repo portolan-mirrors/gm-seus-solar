@@ -82,7 +82,7 @@ FROM (SELECT a.arrayID, a.numRow, count(p.panelID) AS n
 - **-9999 is the missing code** in numeric columns (each column's description gives its count).
   Filter `col <> -9999` (or `col >= 0`) before averaging. The README does not name the code.
 - **Reported and estimated values are mixed.** `instYr`, `capMWDC`, `capMWAC` and `tilt` are
-  reported values "with gaps filled in by" the matching `...Est` column (README).
+  reported values whose gaps the README fills from the matching `...Est` column.
 - **Azimuths run past 360.** `rowAzimuth` and `avgAzimuth` run past 360 (each agent
   guide has the measured range); take `% 360`.
 - **Coordinates.** The GeoPackages are in EPSG:6350 (NAD83(2011) / Conus Albers); this mirror

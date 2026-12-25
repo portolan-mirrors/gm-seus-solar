@@ -20,6 +20,7 @@ LIMIT 10;
 - `arrayID` is a float here (whole numbers) and null in 1,044 rows. 76,775 rows carry one of 314 `arrayID` values that are not in the v2.1 arrays layer. The v2.1 archive pairs the `v2_1` arrays file with the `v2_0` panel-rows file.
 - `rowAzimuth` runs from 90 to 540; 1,148,100 rows are 360 or more. Use `rowAzimuth % 360` for a compass bearing.
 <!-- claim-check: SELECT 1 FROM read_parquet('https://data.source.coop/portolan-mirrors/gm-seus-solar/panels/panels.parquet') WHERE rowAzimuth < 0 OR rowAzimuth > 540 LIMIT 1 -->
+- 6 geometries are not valid (OGC); `ST_MakeValid` them before overlays.
 - `Source` names the array's source, not the panel-row's; use `pnlSource` for where the outline came from.
 - `rowSpace` is -9999 in 43,508 rows.
 - `rowMount` can disagree with the array's `mount`: Catalina Solar (`arrayID` 3568, Kern County, California) is `fixed_axis` in the arrays layer and every one of its panel-rows is `dual_axis`. Decide which you trust before you count trackers.

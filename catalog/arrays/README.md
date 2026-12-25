@@ -41,7 +41,7 @@ The dataset each array is attributed to, counted at build time. 5,594 arrays hav
 | `USPVDB` | 6,170 | [United States Solar Photovoltaic Database (USPVDB)](https://eerscmap.usgs.gov/uspvdb/data/) |
 | `OSM` | 5,024 | [OpenStreetMap Solar Panels and Arrays (OSM)](https://www.openstreetmap.org/) |
 | `TZSAM` | 2,654 | [TransitionZero Global Solar Asset Mapper (TZSAM)](https://www.transitionzero.org/products/solar-asset-mapper/download) |
-| `CECSFC` | 2,234 | [California Energy Commission (CEC) Solar Footprints in California (SFC)](https://lab.data.ca.gov/dataset/solar-footprints-in-california) |
+| `CECSFC` | 2,234 | [California Energy Commission (CEC) Solar Footprints in California (SFC)](https://data.ca.gov/dataset/solar-footprints-in-california) |
 | `GMSEUSdigArraysPanels_v2_0` | 1,150 | GM-SEUS's own digitizing or georeferencing (code not defined) |
 | `GRW` | 906 | [The Nature Conservancy, Microsoft, and Planet Labs Global Renewables Watch (GRW)](https://github.com/microsoft/global-renewables-watch/releases/tag/v1.0) |
 | `CCVPV` | 154 | [California's Central Valley Photovoltaic Dataset (CCVPV) Arrays and Panels](https://doi.org/10.6084/m9.figshare.23629326.v1) |
@@ -56,9 +56,9 @@ The dataset each array is attributed to, counted at build time. 5,594 arrays hav
 
 ## Known limitations
 
-- 11 outlines are not valid (OGC) geometries.
+- 11 geometries are not valid (OGC).
 - Numeric columns use -9999 for missing values; the README does not name the code.
-- `capMWDC`, `capMWAC`, `instYr` and `tilt` mix reported values with the authors' estimates (the README: "gaps filled in by" the `...Est` column).
+- `capMWDC`, `capMWAC`, `instYr` and `tilt` mix reported values with the authors' estimates: the README fills their gaps from the matching `...Est` column.
 - `avgAzimuth` runs past 360.
 - The battery storage values (`storMW`, `storMWh`, `storInstYr`) are -9999 in every row.
 

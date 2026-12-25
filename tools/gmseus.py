@@ -312,7 +312,7 @@ SOURCE_NAMES = {
     "TZSAM": ("TransitionZero Global Solar Asset Mapper (TZSAM)",
               "https://www.transitionzero.org/products/solar-asset-mapper/download"),
     "CECSFC": ("California Energy Commission (CEC) Solar Footprints in California (SFC)",
-               "https://lab.data.ca.gov/dataset/solar-footprints-in-california"),
+               "https://data.ca.gov/dataset/solar-footprints-in-california"),
     "GRW": ("The Nature Conservancy, Microsoft, and Planet Labs Global Renewables Watch (GRW)",
             "https://github.com/microsoft/global-renewables-watch/releases/tag/v1.0"),
     "CCVPV": ("California's Central Valley Photovoltaic Dataset (CCVPV) Arrays and Panels",

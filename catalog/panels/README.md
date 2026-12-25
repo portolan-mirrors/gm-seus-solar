@@ -29,11 +29,12 @@ ORDER BY panel_rows DESC;
 
 ## Known limitations
 
+- 6 geometries are not valid (OGC).
 - The v2.1 archive pairs the `v2_1` arrays file with the `v2_0` panel-rows file.
 - 76,775 panel-rows carry an `arrayID` that is not in the arrays layer, and 1,044 have none.
 - `rowAzimuth` runs past 360.
 - `Source` holds array-source names; the panel-row outline source is the undocumented `pnlSource`.
-- Coverage is partial: only arrays with panel-row information have rows here.
+- Not every array has panel-rows: of the v2.1 README's 18,502 arrays, "12,446 arrays (95 GW<sub>DC</sub>) include detailed panel-row geometries".
 
 The [agent guide](AGENTS.md) has the counts, checks and workarounds.
 
