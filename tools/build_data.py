@@ -193,6 +193,26 @@ def tippecanoe_args(cid: str) -> list[str]:
             "--maximum-tile-bytes=1500000"]
 
 
+# The PMTiles header's centre: tippecanoe puts it at the densest tile at the
+# maximum zoom (14 here); a viewer opening the archive should see the
+# conterminous US. Same approach as portolan-mirrors/grip4.
+TILE_CENTER = (-98.5, 39.0, 3)
+
+
+def set_center(path: Path, lon: float, lat: float, zoom: int) -> None:
+    """Rewrite the centre zoom and position of a PMTiles v3 header in place."""
+    import struct
+
+    with path.open("r+b") as f:
+        h = bytearray(f.read(127))
+        check(h[:7] == b"PMTiles" and h[7] == 3, f"{path} is not a PMTiles v3 archive")
+        h[118] = zoom
+        h[119:123] = struct.pack("<i", round(lon * 1e7))
+        h[123:127] = struct.pack("<i", round(lat * 1e7))
+        f.seek(0)
+        f.write(h)
+
+
 def tile(con, src: Path, dest: Path, cid: str, threads: int) -> tuple[list[str], list[str]]:
     cols = gmseus.TILE_COLUMNS[cid]
     tmp = dest.parent / ".tiles"
@@ -219,6 +239,7 @@ def tile(con, src: Path, dest: Path, cid: str, threads: int) -> tuple[list[str],
         args = ["tippecanoe", "-o", str(dest), "--force", "-q", *tippecanoe_args(cid), *inputs]
         subprocess.run(args, check=True,
                        env={**os.environ, "TIPPECANOE_MAX_THREADS": str(threads)})
+        set_center(dest, *TILE_CENTER)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     return cols, layers
