@@ -292,3 +292,24 @@ THUMB_FRAMES = {
     "panels": {"bbox": [-118.350, 34.926, -118.325, 34.940],
                "label": "Catalina Solar and its neighbours, Kern County, California"},
 }
+
+# The array boundary sources (`Source`), named as the README's "Downloaded
+# Data Files" section names them. Compound codes are GM-SEUS's own work on
+# top of a source; the v2.1 README: "Updated array **Source** attribution to
+# record the original spatial source and the georeferencing or digitization
+# method for arrays derived from v1.0 point data". It does not spell out
+# each suffix.
+SOURCE_NAMES = {
+    "USPVDB": ("United States Solar Photovoltaic Database (USPVDB)",
+               "https://eerscmap.usgs.gov/uspvdb/data/"),
+    "OSM": ("OpenStreetMap Solar Panels and Arrays (OSM)", "https://www.openstreetmap.org/"),
+    "TZSAM": ("TransitionZero Global Solar Asset Mapper (TZSAM)",
+              "https://www.transitionzero.org/products/solar-asset-mapper/download"),
+    "CECSFC": ("California Energy Commission (CEC) Solar Footprints in California (SFC)",
+               "https://lab.data.ca.gov/dataset/solar-footprints-in-california"),
+    "GRW": ("The Nature Conservancy, Microsoft, and Planet Labs Global Renewables Watch (GRW)",
+            "https://github.com/microsoft/global-renewables-watch/releases/tag/v1.0"),
+    "CCVPV": ("California's Central Valley Photovoltaic Dataset (CCVPV) Arrays and Panels",
+              "https://doi.org/10.6084/m9.figshare.23629326.v1"),
+    "CWSD": ("Chesapeake Watershed Solar Data (CWSD) Arrays", "https://osf.io/vq7mt/"),
+}

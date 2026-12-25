@@ -457,7 +457,6 @@ def what_section(cid: str, rep: dict, up: dict) -> str:
                 f"arrays have panel-rows (`numRow` > 0), {t['numRow']:,} in all. Installation "
                 f"years (`instYr`) run from {r['years'][0]} to {r['years'][1]}. All of them lie "
                 "in the conterminous United States (the bbox).\n\n"
-                f"- Boundary sources (`Source`): {dist_line(r, 'Source')}.\n"
                 f"- Mount technology (`mount`): {dist_line(r, 'mount', 9)}.\n"
                 f"- Module technology (`modType`): {dist_line(r, 'modType')}.\n"
                 f"- Geometry confidence (`sourceConf`): {dist_line(r, 'sourceConf')}.\n")
@@ -486,6 +485,24 @@ def lag_note(up: dict) -> str:
         return ""
     return (f"The {up['version']} archive pairs the `{a}` arrays file with the `{p}` "
             "panel-rows file.")
+
+
+def sources_table(r: dict) -> str:
+    """The array `Source` codes with their names (README) and counts (build)."""
+    rows = ["| `Source` | Arrays | Source dataset (README) |", "|---|---|---|"]
+    for v, n in r["distributions"]["Source"]:
+        if v in gmseus.SOURCE_NAMES:
+            name, url = gmseus.SOURCE_NAMES[v]
+            what = f"[{name}]({url})"
+        else:
+            base = next((k for k in gmseus.SOURCE_NAMES if str(v).startswith(k + "_")), None)
+            what = (f"{base}, with GM-SEUS georeferencing or digitizing (suffix not defined)"
+                    if base else "GM-SEUS's own digitizing or georeferencing (code not defined)")
+        rows.append(f"| `{v}` | {n:,} | {what} |")
+    return ("## Boundary sources\n\nWhere each array outline came from, counted at build time. "
+            "The v2.1 README: the `Source` attribution records \"the original spatial source "
+            "and the georeferencing or digitization method for arrays derived from v1.0 point "
+            "data\"; it does not define each compound code.\n\n" + "\n".join(rows) + "\n")
 
 
 def quickstart(cid: str, data: str) -> str:
@@ -522,7 +539,7 @@ def collection_readme(cid: str, coll: dict, rep: dict, up: dict) -> str:
              f"| The authors' README | [README.txt]({source_assets(cid, up)['documentation']['href']}) |"]
     extra = ""
     if cid == "arrays":
-        extra = ("\n## Array area by state\n\nMeasured at build time with the query above "
+        extra = ("\n" + sources_table(r) + "\n## Array area by state\n\nMeasured at build time with the query above "
                  "(the ten states with the most array area; `State` is the Census postal "
                  "code of `STATEFP`):\n\n" + state_table(rep) + "\n")
     return f"""# {coll['title']}
@@ -582,9 +599,9 @@ STORAGE_NUMERIC = ("storMW", "storMWh", "storInstYr")
 
 
 def storage_empty(r: dict) -> bool:
-    """True when every row holds -9999 in all three numeric storage columns."""
-    return all(r["missing"][c]["code"] + r["missing"][c]["null"] == r["rows"]
-               for c in STORAGE_NUMERIC)
+    """True when every row holds -9999 (not null) in all three numeric storage
+    columns: the text and the claim check say exactly that."""
+    return all(r["missing"][c]["code"] == r["rows"] for c in STORAGE_NUMERIC)
 
 
 def storage_trap(r: dict, data: str) -> str:
@@ -760,8 +777,9 @@ The archive also holds the NAIP-only arrays and panel-rows, the panel-rows witho
 control, the rooftop arrays and two random-forest tables, and the record has a separate
 `LabeledImages.zip` of image chips for deep learning. This mirror carries the two layers the
 README calls the "Final array dataset" and the "Final panel-row dataset". It leaves out the
-rest: the README calls the rooftop layer "intended as an exclusionary resource", and says the
-training tables and labeled images "have not been updated beyond v1.0".
+rest: the v2.1 README calls the rooftop layer "intended as an exclusionary resource", and
+says that as of v2.0 the training tables and labeled images "have not been updated beyond
+v1.0".
 
 ## Array area by state
 
@@ -784,6 +802,22 @@ Measured at build time (`State` is the Census postal code of `STATEFP`):
 
 In all, {a['totals']['totArea_m2'] / 1e6:,.0f} km² over {len(a['by_state'])} values of
 `STATEFP`.
+
+## Uses and limits
+
+- **What it is for.** The request that started this mirror
+  ([portolan-data#206]({ISSUE})): measure the land area of solar, and join arrays to land
+  cover and grid data. `totArea`, `capMWDC` and the outlines support that directly.
+- **Accuracy, as the authors state it (v2.1 README).** The installation-year method has an
+  "MAE: 1.84 years". Restricted "to arrays verifiable through high-resolution satellite and
+  aerial imagery (hand-delineated spatial data sources and/or containing panel-row
+  information ~ low commission error), the dataset contains 15,835 arrays, representing 179
+  GW<sub>DC</sub> and 3,032 km<sup>2</sup>": the remaining arrays carry more risk of being
+  wrong. `sourceConf` rates each geometry `high`, `medium` or `low`; filter on it when false
+  positives matter.
+- **Not for.** Rooftop or residential solar (not in these layers), reported capacity where
+  `capMWDC` equals the estimate `capMWDCest` (it was filled in), or battery storage sizes (see
+  below).
 
 ## Known gaps
 
