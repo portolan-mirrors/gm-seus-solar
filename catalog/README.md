@@ -103,8 +103,9 @@ Esri World Light Gray Base basemap: Esri, HERE, Garmin, (c) OpenStreetMap contri
 GM-SEUS compiles boundaries from other datasets, each under its own licence. The authors'
 `sourceDataLicenses.xlsx` (in `Documentation.zip` on the record) lists, among others,
 OpenStreetMap under the ODbL and TZ-SAM under CC BY-NC 4.0, and marks each as compliant with
-GM-SEUS. The `Source` column says where each array boundary came from; check that source's
-terms for reuse beyond CC BY 4.0.
+GM-SEUS. The `Source` column names the dataset each array is attributed to (arrays with
+`newBound = 1` have an outline GM-SEUS re-derived from panel-rows); check that source's terms
+for reuse beyond CC BY 4.0.
 
 Cite the dataset and the article:
 

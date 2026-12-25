@@ -280,9 +280,12 @@ def build_one(con, src: Path, cid: str, info: dict, out: Path, threads: int) -> 
     # The source area, in the published CRS (equal-area), before reprojecting:
     # the README's totArea is measured there.
     # One row per fid, like `layer`.
-    src_area, invalid = con.execute(
-        f"SELECT sum(ST_Area({g})), count(*) FILTER (WHERE NOT ST_IsValid({g})) "
-        "FROM (SELECT DISTINCT ON (fid) * FROM raw)").fetchone()
+    src_area = con.execute(
+        f"SELECT sum(ST_Area({g})) FROM (SELECT DISTINCT ON (fid) * FROM raw)").fetchone()[0]
+    # Validity of the published (reprojected) geometry: reprojection can
+    # make a borderline outline invalid, and readers see this one.
+    invalid = con.execute(
+        "SELECT count(*) FILTER (WHERE NOT ST_IsValid(geometry)) FROM layer").fetchone()[0]
     con.execute("DROP TABLE raw")
     cols = con.execute("DESCRIBE layer").fetchall()
     names = [r[0] for r in cols]

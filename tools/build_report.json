@@ -897,7 +897,7 @@
     "Polygon"
    ],
    "gpkg_last_change": "2026-07-20T02:36:30.939Z",
-   "invalid_geometries": 10,
+   "invalid_geometries": 11,
    "latlon_offset_max_deg": 3.7084553789166006e-05,
    "match": {
     "mount": [
@@ -1410,7 +1410,7 @@
     "Polygon"
    ],
    "gpkg_last_change": "2026-02-03T17:25:38.927Z",
-   "invalid_geometries": 0,
+   "invalid_geometries": 6,
    "match": {
     "pnlSource": [
      [

@@ -98,8 +98,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 333728884,
-      "file:checksum": "12209ac1365b727d2efdd3f013e0fa7d01be98316af39dd69ccde70d48ab1de19bda",
+      "file:size": 333730272,
+      "file:checksum": "1220b59363a2f390080115c5e25b97bb8fde201083d3c33fba401f2f2e3b01d6b3ec",
       "pmtiles:layers": [
         "panels"
       ]
@@ -114,29 +114,29 @@
         "default"
       ],
       "file:size": 1875,
-      "file:checksum": "12209dff2d77e7b9146ef4d1cb0e0d752d1c7f08c8ad91152a0f285105fe1d705bc5"
+      "file:checksum": "1220fb6c7e0270b143915a7fa0e616d6b73558e94ae61f09fed83cb61b7d83aae5fe"
     },
     "style-panel-source": {
       "href": "./styles/panel-source.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Solar panel-rows by outline source",
-      "description": "Panel-rows coloured by `pnlSource`: delineated by GM-SEUS from NAIP imagery (v1.0 or v2.0), hand-digitized for v2.0, from OpenStreetMap, or from the CCVPV dataset.",
+      "description": "Panel-rows coloured by `pnlSource`, the outline source: GM-SEUS's NAIP panel-rows (v1.0 or v2.0), `GMSEUSdigArraysPanels_v2_0`, OpenStreetMap, or the CCVPV dataset.",
       "roles": [
         "style"
       ],
-      "file:size": 2191,
-      "file:checksum": "12202b9dce57b4330841f2d4f20d9f88b35bda07752382c02746abfea96227e2e3be"
+      "file:size": 2192,
+      "file:checksum": "12202c1694bd7984aafe3d15446a34b88f7e78b431a0cc7a59e78e8de00d5e607da4"
     },
     "thumbnail": {
       "href": "./thumbnail.png",
       "type": "image/png",
       "title": "GM-SEUS: solar panel-rows: default style over a light basemap",
-      "description": "Rendered by tools/thumbnail.py from the PMTiles, framed on Catalina Solar and its neighbours, Kern County, California, drawn over the Esri World Light Gray Base basemap: Esri, HERE, Garmin, (c) OpenStreetMap contributors, and the GIS user community (Esri's terms, not CC BY 4.0).",
+      "description": "Rendered by tools/thumbnail.py from the PMTiles, framed on Solar Gen 2, Imperial County, California, drawn over the Esri World Light Gray Base basemap: Esri, HERE, Garmin, (c) OpenStreetMap contributors, and the GIS user community (Esri's terms, not CC BY 4.0).",
       "roles": [
         "thumbnail"
       ],
-      "file:size": 702370,
-      "file:checksum": "12200a184c09fd73c9a9507aa5257ead0f13bdcb0d3afa045f36fd3575889610160c"
+      "file:size": 334231,
+      "file:checksum": "1220c9245a0f55a39dd933c19138609a367ed3fe1171cce6d36cdfb21ecf9bb46eb1"
     },
     "source": {
       "href": "https://zenodo.org/api/records/21445384/files/GMSEUS.zip/content",
@@ -276,7 +276,7 @@
     {
       "name": "pnlSource",
       "type": "string",
-      "description": "Not in the README. Measured: the source of the panel-row outline (`GMSEUS_NAIP_v2_0` and `GMSEUS_NAIP_v1_0`: delineated by GM-SEUS from NAIP imagery; `OSM`; `CCVPV`; `GMSEUSdigArraysPanels_v2_0`: hand-digitized for v2.0), which is what the README's description of `Source` says."
+      "description": "Not in the README. Measured: the source of the panel-row outline, which is what the README's description of `Source` says. Values: `OSM`, `CCVPV` (datasets the README names), `GMSEUS_NAIP_v2_0` and `GMSEUS_NAIP_v1_0` (named like the README's `GMSEUS_NAIP_Panels` files), and `GMSEUSdigArraysPanels_v2_0` (not defined; the README documents digitizing new panel-rows in `GMSEUS_DigGeoref_WorkflowDoc_v2_0`)."
     },
     {
       "name": "arrayID",

@@ -30,6 +30,8 @@ ORDER BY area_km2 DESC
 LIMIT 10;
 ```
 
+The root [README](../README.md#array-area-by-state) has its result for the ten states with the most array area.
+
 ## Boundary sources
 
 The dataset each array is attributed to, counted at build time. 5,594 arrays have `newBound = 1`: their outline is GM-SEUS's own buffer-dissolve-erode of panel-rows, whatever the `Source`. The v2.1 README: the `Source` attribution records "the original spatial source and the georeferencing or digitization method for arrays derived from v1.0 point data"; it does not define each compound code.
@@ -52,22 +54,15 @@ The dataset each array is attributed to, counted at build time. 5,594 arrays hav
 | `CWSD_metaGeoref_v2_1` | 2 | CWSD, with GM-SEUS georeferencing or digitizing (suffix not defined) |
 | `CCVPV_metaGeoref_v2_1` | 1 | CCVPV, with GM-SEUS georeferencing or digitizing (suffix not defined) |
 
-## Array area by state
+## Known limitations
 
-Measured at build time with the query above (the ten states with the most array area; `State` is the Census postal code of `STATEFP`):
+- 11 outlines are not valid (OGC) geometries.
+- Numeric columns use -9999 for missing values; the README does not name the code.
+- `capMWDC`, `capMWAC`, `instYr` and `tilt` mix reported values with the authors' estimates (the README: "gaps filled in by" the `...Est` column).
+- `avgAzimuth` runs past 360.
+- The battery storage values (`storMW`, `storMWh`, `storInstYr`) are -9999 in every row.
 
-| `STATEFP` | State | Arrays | Array area (km²) | DC capacity (MW) |
-|---|---|---|---|---|
-| 48 | TX | 531 | 875.4 | 51,004 |
-| 06 | CA | 5,078 | 622.9 | 36,113 |
-| 12 | FL | 382 | 248.6 | 17,260 |
-| 04 | AZ | 648 | 166.5 | 10,021 |
-| 37 | NC | 967 | 146.2 | 10,218 |
-| 13 | GA | 466 | 127.5 | 8,254 |
-| 32 | NV | 196 | 124.6 | 6,001 |
-| 18 | IN | 338 | 98.2 | 7,592 |
-| 51 | VA | 237 | 96.2 | 6,374 |
-| 39 | OH | 300 | 92.9 | 5,590 |
+The [agent guide](AGENTS.md) has the counts, checks and workarounds.
 
 ## Files
 

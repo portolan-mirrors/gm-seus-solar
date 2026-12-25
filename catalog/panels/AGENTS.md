@@ -22,7 +22,7 @@ LIMIT 10;
 <!-- claim-check: SELECT 1 FROM read_parquet('https://data.source.coop/portolan-mirrors/gm-seus-solar/panels/panels.parquet') WHERE rowAzimuth < 0 OR rowAzimuth > 540 LIMIT 1 -->
 - `Source` names the array's source, not the panel-row's; use `pnlSource` for where the outline came from.
 - `rowSpace` is -9999 in 43,508 rows.
-- `rowMount` can disagree with the array's `mount`: Catalina Solar (`arrayID` 3568, the thumbnail) is `fixed_axis` in the arrays layer and every one of its panel-rows is `dual_axis`. Decide which you trust before you count trackers.
+- `rowMount` can disagree with the array's `mount`: Catalina Solar (`arrayID` 3568, Kern County, California) is `fixed_axis` in the arrays layer and every one of its panel-rows is `dual_axis`. Decide which you trust before you count trackers.
 <!-- claim-check: /* pinned: zenodo.21445384 */ SELECT 1 FROM (SELECT count(*) FILTER (WHERE rowMount <> 'dual_axis') AS other, count(*) AS n FROM read_parquet('https://data.source.coop/portolan-mirrors/gm-seus-solar/panels/panels.parquet') WHERE arrayID = 3568) WHERE other > 0 OR n = 0 UNION ALL SELECT 1 FROM read_parquet('https://data.source.coop/portolan-mirrors/gm-seus-solar/arrays/arrays.parquet') WHERE arrayID = 3568 AND mount <> 'fixed_axis' -->
 - 3.4 million rows: filter on the `bbox` column first (see the catalog guide) so DuckDB reads only the row groups it needs.
 

@@ -98,8 +98,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 40829716,
-      "file:checksum": "12201ce5327f12729fce8c434bf190a6f3160dc50609c49f7177d91f959dd34fb83c",
+      "file:size": 40829746,
+      "file:checksum": "1220a02cd4ba91836bc6196052c3c09965c5c19e52eb2394066e3e767cd821ce8f0e",
       "pmtiles:layers": [
         "arrays",
         "arrays-centroids"

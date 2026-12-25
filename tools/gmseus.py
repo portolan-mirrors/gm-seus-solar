@@ -174,10 +174,12 @@ PANEL_COLUMNS = {
                "unitless\". Measured: the values are array-source names (`USPVDB`, `OSM`, "
                "`GMSEUSgeoref_v2_0`, `CCVPV`, `CECSFC`, `TZSAM`, ...); the panel-row source "
                "the README describes is in `pnlSource`."),
-    "pnlSource": ("Not in the README. Measured: the source of the panel-row outline "
-                  "(`GMSEUS_NAIP_v2_0` and `GMSEUS_NAIP_v1_0`: delineated by GM-SEUS from NAIP "
-                  "imagery; `OSM`; `CCVPV`; `GMSEUSdigArraysPanels_v2_0`: hand-digitized for "
-                  "v2.0), which is what the README's description of `Source` says."),
+    "pnlSource": ("Not in the README. Measured: the source of the panel-row outline, which "
+                  "is what the README's description of `Source` says. Values: `OSM`, `CCVPV` "
+                  "(datasets the README names), `GMSEUS_NAIP_v2_0` and `GMSEUS_NAIP_v1_0` "
+                  "(named like the README's `GMSEUS_NAIP_Panels` files), and "
+                  "`GMSEUSdigArraysPanels_v2_0` (not defined; the README documents digitizing "
+                  "new panel-rows in `GMSEUS_DigGeoref_WorkflowDoc_v2_0`)."),
     "rowArea": ("top-down or apparent panel-row area directly from the output of image "
                 "classification, m²"),
     "rowWidth": "length of the short edge of the panel-row, meters",
@@ -221,7 +223,9 @@ MOUNT_COLOURS = {
 }
 PALETTES: dict[str, dict] = {
     "mount": MOUNT_COLOURS,
-    "rowMount": {**MOUNT_COLOURS, "_other": GREY},
+    # Its own palette, so the two layers' default maps are told apart.
+    "rowMount": {"fixed_axis": "#1b7837", "single_axis": "#c51b7d", "dual_axis": "#e6ab02",
+                 "_other": GREY},
     "pnlSource": {"GMSEUS_NAIP_v2_0": "#1b9e77", "GMSEUS_NAIP_v1_0": "#66c2a5",
                   "OSM": "#d95f02", "CCVPV": "#7570b3", "GMSEUSdigArraysPanels_v2_0": "#e7298a",
                   "_other": GREY},
@@ -244,9 +248,9 @@ MATCHES = {
                   "text": "Panel-rows coloured by `rowMount` (fixed, single-axis or dual-axis "
                           "tracking)."},
     "panel-source": {"column": "pnlSource", "title": "by outline source",
-                     "text": "Panel-rows coloured by `pnlSource`: delineated by GM-SEUS from "
-                             "NAIP imagery (v1.0 or v2.0), hand-digitized for v2.0, from "
-                             "OpenStreetMap, or from the CCVPV dataset."},
+                     "text": "Panel-rows coloured by `pnlSource`, the outline source: GM-SEUS's "
+                             "NAIP panel-rows (v1.0 or v2.0), `GMSEUSdigArraysPanels_v2_0`, "
+                             "OpenStreetMap, or the CCVPV dataset."},
 }
 # Classed numeric styles: SQL for the build's class counts, the MapLibre
 # expression, breaks and colours. -9999 is the missing code.
@@ -287,11 +291,12 @@ STATE_FIPS = {
 
 # Thumbnail frames other than the collection's extent. At a national view
 # the 3.4 million panel-rows are thinned to a few dots, so the panel-rows
-# thumbnail shows one farm: Catalina Solar, Kern County, California
-# (arrayID 3568, fixed-axis rows), with its neighbours.
+# thumbnail shows one farm.
 THUMB_FRAMES = {
-    "panels": {"bbox": [-118.350, 34.926, -118.325, 34.940],
-               "label": "Catalina Solar and its neighbours, Kern County, California"},
+    # An array whose panel-rows mix all three mounts (arrayID 7100, mount
+    # mixed_dfs), so the default style shows its classes.
+    "panels": {"bbox": [-115.4600, 33.1610, -115.4400, 33.1775],
+               "label": "Solar Gen 2, Imperial County, California"},
 }
 
 # The array boundary sources (`Source`), named as the README's "Downloaded

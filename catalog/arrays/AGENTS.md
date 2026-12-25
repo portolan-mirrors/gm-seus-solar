@@ -21,7 +21,7 @@ LIMIT 10;
 - `storage` is `Yes` for 4,701 arrays, but `storMW`, `storMWh` and `storInstYr` are -9999 in every row (measured). `storTech` is `Unknown` in 18,339 rows; the others spell the technologies several ways (`LIB`, `Lithium-Ion`, `Lithium-ion`, `Battery`, `LFP`, `Molten Salt`, `Lithium iron phosphate`, `NIB`, `Zinc`).
 <!-- claim-check: SELECT 1 FROM read_parquet('https://data.source.coop/portolan-mirrors/gm-seus-solar/arrays/arrays.parquet') WHERE storMW <> -9999 OR storMWh <> -9999 OR storInstYr <> -9999 LIMIT 1 -->
 - `totArea` is in m², measured in the published equal-area CRS (EPSG:6350). To measure the geometry yourself, use `ST_Area_Spheroid(geometry)` with `SET geometry_always_xy = true`; the totals agree to well under 0.01%.
-- 10 geometries are not valid (OGC); `ST_MakeValid` them before overlays.
+- 11 geometries are not valid (OGC); `ST_MakeValid` them before overlays.
 - `STATEFP` and `COUNTYFP` are text with leading zeros (`06` is California).
 - `avgAzimuth` runs from 90.22 to 540, like the panel-rows' `rowAzimuth`: use `avgAzimuth % 360` for a compass bearing.
 - `latitude`/`longitude` are the NAD83 centroid; they sit within 0.00004 degrees of the geometry's centroid (measured).

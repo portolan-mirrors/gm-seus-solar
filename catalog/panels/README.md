@@ -27,6 +27,16 @@ GROUP BY rowMount
 ORDER BY panel_rows DESC;
 ```
 
+## Known limitations
+
+- The v2.1 archive pairs the `v2_1` arrays file with the `v2_0` panel-rows file.
+- 76,775 panel-rows carry an `arrayID` that is not in the arrays layer, and 1,044 have none.
+- `rowAzimuth` runs past 360.
+- `Source` holds array-source names; the panel-row outline source is the undocumented `pnlSource`.
+- Coverage is partial: only arrays with panel-row information have rows here.
+
+The [agent guide](AGENTS.md) has the counts, checks and workarounds.
+
 ## Files
 
 | Asset | File |
@@ -41,7 +51,7 @@ ORDER BY panel_rows DESC;
 | Style | What it shows |
 |---|---|
 | Solar panel-rows by mount technology (default) | Panel-rows coloured by `rowMount` (fixed, single-axis or dual-axis tracking). |
-| Solar panel-rows by outline source | Panel-rows coloured by `pnlSource`: delineated by GM-SEUS from NAIP imagery (v1.0 or v2.0), hand-digitized for v2.0, from OpenStreetMap, or from the CCVPV dataset. |
+| Solar panel-rows by outline source | Panel-rows coloured by `pnlSource`, the outline source: GM-SEUS's NAIP panel-rows (v1.0 or v2.0), `GMSEUSdigArraysPanels_v2_0`, OpenStreetMap, or the CCVPV dataset. |
 
 ## Schema
 
@@ -49,7 +59,7 @@ ORDER BY panel_rows DESC;
 |---|---|---|
 | `panelID` | int64 | README: "unique numeric ID of the panel-row in GM-SEUS, unitless" |
 | `Source` | string | README: "panel-row boundary source from OSM, CCVPV, or GM-SEUS, unitless". Measured: the values are array-source names (`USPVDB`, `OSM`, `GMSEUSgeoref_v2_0`, `CCVPV`, `CECSFC`, `TZSAM`, ...); the panel-row source the README describes is in `pnlSource`. |
-| `pnlSource` | string | Not in the README. Measured: the source of the panel-row outline (`GMSEUS_NAIP_v2_0` and `GMSEUS_NAIP_v1_0`: delineated by GM-SEUS from NAIP imagery; `OSM`; `CCVPV`; `GMSEUSdigArraysPanels_v2_0`: hand-digitized for v2.0), which is what the README's description of `Source` says. |
+| `pnlSource` | string | Not in the README. Measured: the source of the panel-row outline, which is what the README's description of `Source` says. Values: `OSM`, `CCVPV` (datasets the README names), `GMSEUS_NAIP_v2_0` and `GMSEUS_NAIP_v1_0` (named like the README's `GMSEUS_NAIP_Panels` files), and `GMSEUSdigArraysPanels_v2_0` (not defined; the README documents digitizing new panel-rows in `GMSEUS_DigGeoref_WorkflowDoc_v2_0`). |
 | `arrayID` | float64 | README: "unique numeric ID of each solar array in GM-SEUS that the panel-row is associated with, unitless". Measured: a float in the GeoPackage (whole numbers); null in some rows, and some ids are not in the arrays layer (see the agent guide). |
 | `rowArea` | float64 | README: "top-down or apparent panel-row area directly from the output of image classification, m²" |
 | `rowWidth` | float64 | README: "length of the short edge of the panel-row, meters" |

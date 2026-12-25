@@ -504,7 +504,7 @@ def sources_table(r: dict) -> str:
             elif str(v).startswith(("GMSEUS", "digMeta")):
                 what = "GM-SEUS's own digitizing or georeferencing (code not defined)"
             else:
-                what = "Not named in the README's source list"
+                what = "Not in this mirror's list of source names; see the authors' README"
         rows.append(f"| `{v}` | {n:,} | {what} |")
     nb = dict(map(tuple, r["distributions"]["newBound"]))
     redrawn = nb.get(1, 0) + nb.get("1", 0)
@@ -540,6 +540,31 @@ ORDER BY panel_rows DESC;
 ```"""
 
 
+def limitations(cid: str, r: dict, up: dict) -> str:
+    """Short, generated list; the agent guide has the detail and the checks."""
+    if cid == "arrays":
+        items = [f"{r['invalid_geometries']} outlines are not valid (OGC) geometries.",
+                 "Numeric columns use -9999 for missing values; the README does not name the code.",
+                 "`capMWDC`, `capMWAC`, `instYr` and `tilt` mix reported values with the "
+                 "authors' estimates (the README: \"gaps filled in by\" the `...Est` column).",
+                 "`avgAzimuth` runs past 360."]
+        if storage_empty(r):
+            items.append("The battery storage values (`storMW`, `storMWh`, `storInstYr`) are "
+                         "-9999 in every row.")
+    else:
+        items = [f"{r['orphan_rows']:,} panel-rows carry an `arrayID` that is not in the arrays "
+                 f"layer, and {r['null_array_id']:,} have none.",
+                 "`rowAzimuth` runs past 360.",
+                 "`Source` holds array-source names; the panel-row outline source is the "
+                 "undocumented `pnlSource`.",
+                 "Coverage is partial: only arrays with panel-row information have rows here."]
+        lag = lag_note(up)
+        if lag:
+            items.insert(0, lag)
+    return ("## Known limitations\n\n" + "\n".join(f"- {i}" for i in items)
+            + "\n\nThe [agent guide](AGENTS.md) has the counts, checks and workarounds.\n")
+
+
 def collection_readme(cid: str, coll: dict, rep: dict, up: dict) -> str:
     r = rep["collections"][cid]
     url = f"{PUBLIC}/{cid}/collection.json"
@@ -550,9 +575,9 @@ def collection_readme(cid: str, coll: dict, rep: dict, up: dict) -> str:
              f"| The authors' README | [README.txt]({source_assets(cid, up)['documentation']['href']}) |"]
     extra = ""
     if cid == "arrays":
-        extra = ("\n" + sources_table(r) + "\n## Array area by state\n\nMeasured at build time with the query above "
-                 "(the ten states with the most array area; `State` is the Census postal "
-                 "code of `STATEFP`):\n\n" + state_table(rep) + "\n")
+        extra = ("\nThe root [README](../README.md#array-area-by-state) has its result for the ten "
+                 "states with the most array area.\n\n" + sources_table(r))
+    extra += "\n" + limitations(cid, r, up)
     return f"""# {coll['title']}
 
 {nav_line(url)}
@@ -698,7 +723,7 @@ LIMIT 10;
                   "for where the outline came from.",
                   f"- `rowSpace` is -9999 in {r['missing']['rowSpace']['code']:,} rows.",
                   "- `rowMount` can disagree with the array's `mount`: Catalina Solar "
-                  "(`arrayID` 3568, the thumbnail) is `fixed_axis` in the arrays layer and "
+                  "(`arrayID` 3568, Kern County, California) is `fixed_axis` in the arrays layer and "
                   "every one of its panel-rows is `dual_axis`. Decide which you trust before "
                   "you count trackers.",
                   "<!-- claim-check: /* pinned: zenodo.21445384 */ SELECT 1 FROM (SELECT "
@@ -864,8 +889,9 @@ documentation are shared under CC BY 4.0 too. The thumbnails draw the data over 
 GM-SEUS compiles boundaries from other datasets, each under its own licence. The authors'
 `sourceDataLicenses.xlsx` (in `Documentation.zip` on the record) lists, among others,
 OpenStreetMap under the ODbL and TZ-SAM under CC BY-NC 4.0, and marks each as compliant with
-GM-SEUS. The `Source` column says where each array boundary came from; check that source's
-terms for reuse beyond CC BY 4.0.
+GM-SEUS. The `Source` column names the dataset each array is attributed to (arrays with
+`newBound = 1` have an outline GM-SEUS re-derived from panel-rows); check that source's terms
+for reuse beyond CC BY 4.0.
 
 Cite the dataset and the article:
 

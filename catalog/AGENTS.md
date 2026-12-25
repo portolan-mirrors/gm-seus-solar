@@ -36,8 +36,8 @@ ORDER BY area_km2 DESC;
 `STATEFP` is the Census state code as text (`48` is Texas, `06` California); the root
 [README](README.md#array-area-by-state) has the measured top ten with postal codes. To measure
 the outlines instead of trusting `totArea`, use `ST_Area_Spheroid(geometry)` (with
-`SET geometry_always_xy = true`); measured at build time, its national total is within 0.01%
-of the `totArea` total:
+`SET geometry_always_xy = true`); the query compares its national total
+with the `totArea` total:
 
 ```sql
 INSTALL spatial; LOAD spatial; SET geometry_always_xy = true;
@@ -48,7 +48,7 @@ FROM read_parquet('https://data.source.coop/portolan-mirrors/gm-seus-solar/array
 
 ## Panel-rows in a bounding box
 
-3.4 million rows: filter on `bbox` first so DuckDB reads only the row groups it needs. Here a
+The larger layer: filter on `bbox` first so DuckDB reads only the row groups it needs. Here a
 box around the Topaz Solar Farm area, San Luis Obispo County, California (longitude -120.2 to
 -119.9, latitude 35.3 to 35.45):
 
@@ -83,7 +83,8 @@ FROM (SELECT a.arrayID, a.numRow, count(p.panelID) AS n
   Filter `col <> -9999` (or `col >= 0`) before averaging. The README does not name the code.
 - **Reported and estimated values are mixed.** `instYr`, `capMWDC`, `capMWAC` and `tilt` are
   reported values "with gaps filled in by" the matching `...Est` column (README).
-- **Azimuths run past 360.** `rowAzimuth` and `avgAzimuth` reach 540; take `% 360`.
+- **Azimuths run past 360.** `rowAzimuth` and `avgAzimuth` run past 360 (each agent
+  guide has the measured range); take `% 360`.
 - **Coordinates.** The GeoPackages are in EPSG:6350 (NAD83(2011) / Conus Albers); this mirror
   reprojected the geometry to OGC:CRS84. The arrays' `latitude` and `longitude` columns are the
   README's "NAD83" centroid.

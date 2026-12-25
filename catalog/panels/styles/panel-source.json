@@ -3,7 +3,7 @@
   "name": "Solar panel-rows by outline source",
   "metadata": {
     "portolan:collection": "panels",
-    "description": "Panel-rows coloured by `pnlSource`: delineated by GM-SEUS from NAIP imagery (v1.0 or v2.0), hand-digitized for v2.0, from OpenStreetMap, or from the CCVPV dataset."
+    "description": "Panel-rows coloured by `pnlSource`, the outline source: GM-SEUS's NAIP panel-rows (v1.0 or v2.0), `GMSEUSdigArraysPanels_v2_0`, OpenStreetMap, or the CCVPV dataset."
   },
   "sources": {
     "panels": {
