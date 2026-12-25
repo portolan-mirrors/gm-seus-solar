@@ -203,6 +203,30 @@ with tempfile.TemporaryDirectory() as t:
         except SystemExit:
             expect(not ok, f"gpkg_table refused EPSG:{srs}")
 
+# set_center rewrites only the centre fields of a PMTiles v3 header.
+with tempfile.TemporaryDirectory() as t:
+    import struct
+    head = bytearray(b"PMTiles\x03" + bytes(range(8, 127)))
+    tail = bytes(range(200)) * 3
+    pm = Path(t) / "x.pmtiles"
+    pm.write_bytes(bytes(head) + tail)
+    build_data.set_center(pm, -98.5, 39.0, 3)
+    out = pm.read_bytes()
+    lon, lat = (struct.unpack("<i", out[i:i + 4])[0] / 1e7 for i in (119, 123))
+    expect(out[118] == 3 and lon == -98.5 and lat == 39.0,
+           f"set_center wrote zoom {out[118]}, lon {lon}, lat {lat}")
+    expect(out[:118] == head[:118] and out[127:] == tail and len(out) == len(head) + len(tail),
+           "set_center changed bytes outside the centre fields")
+    bad = Path(t) / "y.pmtiles"
+    bad.write_bytes(b"NotPMTiles" + bytes(200))
+    before = bad.read_bytes()
+    try:
+        with quiet:
+            build_data.set_center(bad, 0, 0, 1)
+        expect(False, "set_center accepted a file without the PMTiles v3 magic")
+    except SystemExit:
+        expect(bad.read_bytes() == before, "set_center modified a refused file")
+
 if failures:
     raise SystemExit(1)
 print("build gates passed")
